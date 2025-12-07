@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santhohs's Porfolio</title>
+    <style>
+    :root{
+      --bg:#ffffff;
+      --hero-bg:#fcfcfc;
+      --card:#f7f7f8;
+      --projects-bg:#fafafa;
+      --footer-bg:#f9f9f9;
+      --muted:#444444;
+      --accent:#000000;
+      --glass: rgba(0,0,0,0.03);
+      --glass-2: rgba(0,0,0,0.02);
+      --glass-border: rgba(0,0,0,0.06);
+      --chip-bg: rgba(0,0,0,0.03);
+      --shadow: 0 8px 30px rgba(0,0,0,0.06);
+      --max-width:1200px;
+      color-scheme: light;
+    }
+
+    /* Reset / base */
+    *{box-sizing:border-box;}
+    html,body{height:100%; margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; -webkit-tap-highlight-color: transparent;}
+    body{background:var(--bg); color:var(--muted); line-height:1.45; -webkit-font-smoothing:antialiased;}
+    a{color:inherit; text-decoration:none; outline-offset:3px;}
+    img{max-width:100%; display:block; height:auto;}
+    .wrap{max-width:var(--max-width); margin:28px auto; padding:22px;}
+    
+/* Header */
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      position:fixed; top:0; left:0; right:0; z-index:160;
+      padding:12px 22px; background:linear-gradient(180deg, rgba(0,0,0,0.95), rgba(0,0,0,0.95));
+      color:#fff; box-shadow:0 6px 20px rgba(0,0,0,0.15);
+      backdrop-filter: blur(4px);
+    }
+
+    .brand{display:flex; align-items:center; gap:12px;}
+    .brand .icon{
+      width:44px; height:44px; border-radius:10px; overflow:hidden;
+      display:grid; place-items:center; background:linear-gradient(135deg,#ffffff,#eeeeee);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    .brand .icon img{width:100%; height:100%; object-fit:cover; display:block;}
+    .brand .brand-text{display:none; font-weight:600; letter-spacing:0.2px; color:var(--muted); margin-left:4px;}
+
+    nav.desktop-nav{display:flex; align-items:center; gap:14px;align-items: center}
+    nav.desktop-nav a{
+      color:#fff; padding:8px 10px; border-radius:8px; font-weight:600; position:relative;align-items: center
+    }
+    nav.desktop-nav a:focus{box-shadow:0 0 0 3px rgba(255,255,255,0.08);align-items: center}
+
+    .menu-btn{
+      display:none; width:44px; height:44px; border-radius:8px; background:transparent;
+      border:1px solid rgba(255,255,255,0.06); display:grid; place-items:center; cursor:pointer;align-items: center;
+    }
+    .menu-btn svg{display:block;}
+
+    @media (max-width:1100px){
+      :root{ --max-width:960px; }
+      .projects-grid{grid-template-columns: repeat(2, 1fr);}
+    }
+
+    @media (max-width:780px){
+      header{padding:10px 16px;}
+      .brand .brand-text{display:inline-block; color:var(--muted);}
+      .menu-btn{display:grid;}
+      nav.desktop-nav{display:none;}
+      .hero{flex-direction:column; align-items:center; text-align:center; padding-top:42px;}
+      .profile{margin-top:-72px;}
+      .info{width:100%;}
+      .projects-grid{grid-template-columns: 1fr;}
+      .project-media{height:140px;}
+      .avatar{width:130px;height:130px;}
+    }
+
+    @media (max-width:420px){
+      :root{ --max-width:420px; }
+      .wrap{padding:14px;}
+      .hero{padding:22px;}
+      .avatar{width:110px;height:110px;}
+      .project-media{height:120px;}
+      .name{font-size:20px;}
+      .project-toggle{padding:6px;}
+    }
+
+    /* Mobile nav (top shutter) */
+    nav.mobile-drawer{
+      display:flex; position:fixed; left:0; top:0; right:0;
+      transform: translateY(-110%);
+      transition: transform .36s cubic-bezier(.22,.9,.32,1);
+      background: linear-gradient(180deg, rgba(0,0,0,0.98), rgba(0,0,0,0.99));
+      border-bottom:1px solid rgba(255,255,255,0.06); padding:12px 12px 18px;
+      box-shadow:0 12px 30px rgba(0,0,0,0.18); z-index:170;
+      flex-direction:column; gap:8px; align-items:stretch;
+      will-change: transform; align-items:center;
+      min-height:160px;
+    }
+    nav.mobile-drawer.open{ transform: translateY(0); }
+
+    nav.mobile-drawer a{display:block; color:#fff; padding:12px 14px; border-radius:10px; font-weight:700; width:100%; text-align:center;}
+    nav.mobile-drawer a:focus{box-shadow:0 0 0 4px rgba(255,255,255,0.06);}
+
+    .mobile-meta{display:flex; gap:10px; margin-top:8px; padding-top:8px; border-top:1px dashed rgba(255,255,255,0.06); justify-content:flex-start; width:100%; padding-left:4px;}
+    .mobile-meta a{display:inline-flex; align-items:center; justify-content:center; width:42px;height:42px; border-radius:8px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); color:#fff; text-decoration:none;}
+
+    .nav-overlay{display:none; position:fixed; inset:0; z-index:165; background: rgba(0,0,0,0.45); opacity:0; transition: opacity .24s ease;}
+    .nav-overlay.active{display:block; opacity:1;}
+
+    /* remove underline pseudo-element effect (explicit) */
+    nav a::after{ display:none !important; }
+
+    /* accessibility helpers */
+    .sr-only{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+    :focus{outline: none;}
+    button:focus, a:focus{outline: 3px solid rgba(0,0,0,0.08); outline-offset:3px;}
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce) {
+      *{transition:none !important; animation:5s !important;}
+    }
+
+    @media (min-width: 768px) {
+  .mobile-menu {
+    display: none !important;
+  }
+  .menu-btn {
+    display: none !important;
+  }
+}
+
+    </style>
+
+</head>
+<body>
+  
+    <header>
+      <div class="brand" aria-hidden="true">
+        <div class="icon" title="Logo">
+          <!-- update path if you have a real logo file -->
+          <img src="/stocks/Untitled design (1).jpg" alt="Santhosh logo" onerror="this.style.display='none'">
+        </div>
+        <div class="brand-text">Santhosh</div>
+      </div>
+
+      <!-- Desktop nav -->
+      <nav class="desktop-nav" role="navigation" aria-label="Main navigation">
+  <a href="/about.html">About</a>
+        <a href="/tech.html">Tech</a>
+        <a href="/project.html">Projects</a>
+        <a href="/index.html#contact">Contact</a>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <button class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="mainNav" title="Toggle menu" aria-label="Toggle menu" style="margin-right: 50px;">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="18" height="2" rx="1" fill="white" opacity="0.95"/><rect y="5" width="13" height="2" rx="1" fill="white" opacity="0.95"/><rect y="10" width="18" height="2" rx="1" fill="white" opacity="0.95"/>
+        </svg>
+      </button>
+
+      <!-- Mobile drawer (same links duplicated for clarity & keyboard focus within drawer) -->
+      <nav id="mainNav" class="mobile-drawer" role="navigation" aria-label="Mobile navigation" aria-hidden="true">
+   <a href="/about.html">About</a>
+        <a href="/tech.html">Tech</a>
+        <a href="/project.html">Projects</a>
+        <a href="/index.html#contact">Contact</a>
+
+        <div class="mobile-meta" aria-hidden="false">
+          <a href="https://www.linkedin.com/in/santhosh" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="18" height="18"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6 1.1 6 0 4.88 0 3.5 0 2.12 1.12 1 2.5 1c1.38 0 2.48 1.12 2.48 2.5zM.12 8.98h4.72V24H.12V8.98zM9.98 8.98h4.52v2.04h.06c.63-1.19 2.18-2.44 4.48-2.44 4.79 0 5.68 3.16 5.68 7.27V24h-4.72v-7.06c0-1.68-.03-3.85-2.34-3.85-2.34 0-2.7 1.83-2.7 3.73V24H9.98V8.98z" fill="currentColor"/></svg>
+          </a>
+          <a href="https://github.com/santhosh" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="18" height="18"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.96 3.22 9.16 7.69 10.64.56.1.77-.24.77-.54 0-.26-.01-.95-.01-1.86-3.13.68-3.79-1.5-3.79-1.5-.51-1.31-1.25-1.66-1.25-1.66-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.17 1.71 1.17 1.01 1.73 2.65 1.23 3.29.94.1-.73.39-1.23.71-1.51-2.5-.28-5.12-1.25-5.12-5.57 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.42.11-2.96 0 0 .95-.31 3.11 1.16a10.8 10.8 0 012.83-.38c.96.01 1.93.13 2.83.38 2.15-1.47 3.11-1.16 3.11-1.16.61 1.54.23 2.68.11 2.96.72.8 1.16 1.79 1.16 3.02 0 4.33-2.63 5.29-5.13 5.57.4.34.75 1.01.75 2.04 0 1.47-.01 2.66-.01 3.02 0 .3.21.65.78.54 4.47-1.48 7.69-5.68 7.69-10.64C23.25 5.48 18.27.5 12 .5z" fill="currentColor"/></svg>
+          </a>
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="18" height="18">
+              <path d="M12 2v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7 9l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="3" y="2" width="18" height="20" rx="2" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </a>
+        </div>
+      </nav>
+    </header>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+   <section style="padding: 2rem; margin-top: 50px; margin-bottom: 60px;">
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  ">
+
+    <!-- Left Side: Text -->
+    <div style="flex: 1; min-width: 300px;">
+      <h1 style="color: #000000; margin-bottom: 1rem; font-weight: 100; font-size: 40px;">
+        Schedule System 
+      </h1>
+
+      <!-- Mild Line -->
+      <hr style="border: none; height: 1px; background-color: #ccc; margin: 1rem 0; width: 390px;">
+
+      <p style="
+       color:#555;
+        line-height:1.7;
+        font-size:18px;
+        margin-bottom:15px;
+      ">
+        Schedule System is a centralized task scheduling and client-assignment platform 
+        built to help Admins manage users, clients, and daily tasks efficiently.
+        This system provides a clean UI for Admins and Users to view, assign, and track 
+        client work schedules with real-time updates.
+    </p>
+
+       
+      </a>
+    </div>
+
+    <!-- Right Side: Image -->
+    <div style="flex: 1; min-width: 300px; margin-top: -50px;margin-bottom: -30px;">
+      <img src="/stocks/1 S.jpg"
+        alt="Schedule System Preview"
+        style="width: 100%; height: auto; display: block; border-radius: 8px; margin-bottom: -35px;">
+    </div>
+
+  </div>
+</section>
+
+
+<section id="sec2" style="padding: 2rem; background-color: rgb(239, 239, 239); margin-top: -30px;">
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  ">
+
+    <!-- Left Side - Text -->
+    <div style="flex: 1; min-width: 300px;">
+      <h1 style="color: #000000; margin-bottom: 1rem; font-weight: 100; font-size: 40px;margin-top: -10px;">
+         OVERVIEW
+      </h1>
+
+      <!-- Mild horizontal line -->
+      <hr style="border: none; height: 1px; background-color: #bcbcbc; margin: 1rem 0; width: 390px;">
+
+      <p style="
+       color:#555;
+        line-height:1.7;
+        font-size:18px;
+        margin-bottom:15px;
+      ">
+        The Schedule System is a complete task and client management web application 
+        designed to streamline internal office workflows. Admins can easily create 
+        and manage client data, assign clients to users, and maintain a structured 
+        calendar-based task workflow.</p>
+
+        <br><br>
+
+        <p style="
+       color:#555;
+        line-height:1.7;
+        font-size:18px;
+       margin-bottom: 6px;
+       margin-top: -30px;
+      ">
+        Instead of relying on spreadsheets or manual communication, this system helps 
+        organizations maintain a modern, automated workflow where Admins can:</p>
+
+        <br><br>
+<ul style="  margin-top: -30px;font-size: 22;">
+       <li>Create and manage client data </li> 
+       <li>Assign clients to users </li>
+       <li>Maintain a calendar-based task workflow  </li>
+       <li>Track task completion  </li>
+       <li>Provide a clean User Panel where each user can view their daily assigned clients  </li> 
+</ul>
+
+        <br><br>
+  <p style="
+       color:#555;
+        line-height:1.7;
+        font-size:18px;
+       margin-bottom: 6px;
+       margin-top: -30px;
+      ">
+        This system is perfect for IT companies, startups, and any organization that 
+        handles multiple clients and multiple team members.
+  </p>
+      <!-- </h3> -->
+    </div>
+
+    <!-- Right Side - Placeholder Image Box -->
+     <!-- <div style="flex: 1; min-width: 300px; margin-top: -40px;">
+      <img src="/frontend/stocks/summary.jpg" 
+           alt="System Summary Visual" 
+           style="width: 100%; height: auto; display: block; border-radius: 8px;">
+    </div> -->
+  </div>
+</section>
+
+
+
+<section id="se3" style="padding: 2rem; background-color: rgb(255, 255, 255); margin-top: -30px;">
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  ">
+
+    <!-- Left Side - Text -->
+    <div style="flex: 1; min-width: 300px;">
+      <h1 style="color: #000000; margin-bottom: 1rem; font-weight: 100; font-size: 40px;margin-top: -10px;">
+      PROJECT PURPOSE
+      </h1>
+
+      <!-- Line -->
+      <hr style="
+        border: none;
+        height: 1px;
+        background-color: #ccc;
+        margin: 1rem 0;
+        width: 390px;
+      ">
+
+   
+      <p style="
+        color: #555;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+      ">
+        Managing clients, their details, and the daily workflow becomes complicated 
+        when using manual processes or WhatsApp messages. The Schedule System 
+        eliminates all outdated methods and brings automation into the workflow.
+      </p>
+
+        <br><br>
+      
+      <p style="
+        color: #555;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        margin-top: -40px;
+      ">
+        The main goals of the Schedule System are:
+        </p>
+        <br><br>
+
+        
+<ul style="
+        color: #555;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        margin-top: -40px;
+        margin-right: 10px;
+      ">
+  <li>✅ Reduce confusion in client assignments</li>
+  <li>📅 Maintain daily schedules in a calendar view</li>
+  <li>👨‍💼 Provide separate panels for Admins and Users</li>
+  <li>🔄 Make assignments dynamic and easy to update</li>
+  <li>📊 Track performance using completed/not completed markings</li>
+  <li>📁 Store all data securely in the backend</li>
+</ul>
+
+
+        <br><br>
+       <p style="
+        color: #555;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 10px;
+        margin-top: -40px;
+      ">
+        This tool ensures smooth workflow management for any office or team.
+    </p>
+    </div>
+
+    <!-- Right Side - Placeholder Box -->
+  <!-- <div style="flex: 1; min-width: 300px; margin-top: -40px;">
+      <img src="/frontend/stocks/summary.jpg" 
+           alt="System Summary Visual" 
+           style="width: 100%; height: auto; display: block; border-radius: 8px;">
+    </div> -->
+</div>
+
+
+  </div>
+</section>
+
+
+
+<section id="sec4" style="background-color: rgb(239, 239, 239); padding: 60px 20px;">
+
+  <div style="
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem;
+      margin-left: 10px;
+  ">
+
+    <!-- LEFT SIDE — Text -->
+    <div style="flex: 1; min-width: 300px;">
+
+      <h1 style="
+        color: #000000;
+        margin-bottom: 1rem;
+        font-weight: 100;
+        font-size: 40px;
+        margin-top: -40px;
+      ">
+        User Role – Responsibilities
+      </h1>
+
+      <hr style="
+        border: none;
+        height: 1px;
+        background-color: #ccc;
+        margin: 1rem 0;
+        width: 350px;
+      ">
+
+      <p style="
+        color: #555;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+      ">
+        The entire system revolves around two roles, and the first one is:
+      </p>
+
+      <h2 style="
+        font-size: 24px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 10px;
+      ">
+        1️⃣ User (Employee / Staff Member)
+      </h2>
+
+      <p style="
+        color: #555;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 15px;
+      ">
+        Each user has their own panel where they can view their assigned clients for each day.
+      </p>
+
+      <!-- LIST -->
+      <ul style="
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.8;
+        color: #555;
+      ">
+        <li>✔️ Login to User Panel</li>
+        <li>✔️ View daily assigned clients</li>
+        <li>✔️ Mark tasks as Completed / Not Completed</li>
+        <li>✔️ Navigate through a calendar-based schedule</li>
+        <li>✔️ View full client details (Name, Work Type, Status, Notes)</li>
+      </ul>
+
+    </div>
+
+     <!-- Right Side - Placeholder Box -->
+<div style="flex:1; min-width:300px; margin-top:-20px;">
+
+  <!-- Swipe Container -->
+  <div id="carouselSwipe"
+    style="
+      display:flex;
+      overflow-x:auto;
+      scroll-snap-type:x mandatory;
+      -webkit-overflow-scrolling:touch;
+      gap:10px;
+      border-radius:10px;
+      scrollbar-width:none;
+      scroll-behavior:smooth;
+    ">
+    
+    <img src="/stocks/2 s.jpg"
+      style="width:100%; flex-shrink:0; scroll-snap-align:center; border-radius:10px;">
+    <img src="/stocks/2 s 1.jpg"
+      style="width:100%; flex-shrink:0; scroll-snap-align:center; border-radius:10px;">
+    <img src="/stocks/2 s 2.jpg"
+      style="width:100%; flex-shrink:0; scroll-snap-align:center; border-radius:10px;">
+          <img src="/stocks/2 s 3.jpg"
+      style="width:100%; flex-shrink:0; scroll-snap-align:center; border-radius:10px;">
+
+  </div>
+
+  <!-- Progress Bar -->
+  <div style="
+      width:100%;
+      height:6px;
+      background:#e6e6e6;
+      border-radius:10px;
+      margin-top:12px;
+      overflow:hidden;
+      position:relative;
+    ">
+    <div id="progressFill"
+      style="
+        width:0%;
+        height:100%;
+        background:#000;
+        border-radius:10px;
+        transition:width 80ms linear;
+      ">
+    </div>
+  </div>
+
+</div>
+
+
+</div>
+
+<style>
+  .carousel::-webkit-scrollbar {
+    display: none; /* Hides scrollbar for clean look */
+  }
+</style>
+</div>
+</section>
+
+
+
+<section id="sec5" style="background-color: rgb(255, 255, 255); padding: 60px 20px;">
+  
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+        margin-left: 10px;
+  ">
+
+    <!-- Left Side - Text -->
+    <div style="flex: 1; min-width: 300px;">
+  <h2 style="
+        font-size: 24px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 10px;
+        margin-top: -40px;
+      ">
+        2️⃣ Admin
+      </h2>
+
+      <!-- Line -->
+      <hr style="
+        border: none;
+        height: 1px;
+        background-color: #ccc;
+        margin: 1rem 0;
+        width: 300px;
+      ">
+
+      <h3 style="
+        color: #555;
+        line-height: 1.6;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 100;
+      ">
+        Admins control the entire system. They can create users, add clients, 
+        schedule tasks, and assign clients to specific users.
+      </h3>
+
+      <ul style="
+        margin-top: 20px;
+        color: #444;
+        line-height: 1.7;
+        font-size: 18px;
+        padding-left: 20px;
+      ">
+        <li>🔐 Register/Login as Admin</li>
+        <li>🧾 Create new clients with detailed information</li>
+        <li>🎯 Assign clients to specific users</li>
+        <li>📅 Manage daily schedules</li>
+        <li>♻️ Update assignments</li>
+        <li>🗑️ Delete or edit client information</li>
+        <li>👥 View all users and assignments</li>
+        <li>⚙️ Manage User roles</li>
+        <li>📊 View dashboard summary</li>
+      </ul>
+
+      <h3 style="
+             color: #555;
+        line-height: 1.6;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 100;
+      ">
+        Admins have full control over the entire backend workflow.
+      </h3>
+    </div>
+
+    <!-- Right Side - Image -->
+ <div style="flex:1; min-width:300px; margin-top:-40px;">
+
+  <!-- Swipe Carousel -->
+  <div id="carouselSwipeAdmin"
+    style="
+      display:flex;
+      overflow-x:auto;
+      scroll-snap-type:x mandatory;
+      -webkit-overflow-scrolling:touch;
+      gap:10px;
+      border-radius:10px;
+      scrollbar-width:none;
+      scroll-behavior:smooth;
+    "
+  >
+    <img src="/stocks/3 s 1.jpg"
+      style="width:100%; flex-shrink:0; scroll-snap-align:center; border-radius:10px; object-fit:cover;">
+
+    <img src="/stocks/3 s 2.jpg"
+      style="width:100%; flex-shrink:0; scroll-snap-align:center; border-radius:10px; object-fit:cover;">
+
+    <img src="/stocks/3 s 3.jpg"
+      style="width:100%; flex-shrink:0; scroll-snap-align:center; border-radius:10px; object-fit:cover;">
+
+        <img src="/stocks/3 s 4.jpg"
+      style="width:100%; flex-shrink:0; scroll-snap-align:center; border-radius:10px; object-fit:cover;">
+
+        <img src="/stocks/3 s 5.jpg"
+      style="width:100%; flex-shrink:0; scroll-snap-align:center; border-radius:10px; object-fit:cover;">
+      
+  </div>
+
+  <!-- Progress Bar -->
+  <div style="
+      width:100%;
+      height:6px;
+      background:#e6e6e6;
+      border-radius:10px;
+      margin-top:12px;
+      overflow:hidden;
+      position:relative;
+    ">
+    <div id="progressFillAdmin"
+      style="
+        width:5%;
+        height:100%;
+        background:#111;
+        border-radius:10px;
+        transition:width 120ms linear;
+      ">
+    </div>
+  </div>
+</div>
+
+  </div>
+
+</section>
+
+
+
+<section id="sec6" style="background-color: rgb(239, 239, 239); padding: 60px 20px;">
+  
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+        margin-left: 10px;
+  ">
+
+    <!-- Left Side - Text -->
+    <div style="flex: 1; min-width: 300px;">
+      <h1 style="
+        color: #000000;
+        margin-bottom: 1rem;
+        font-weight: 100;
+        font-size: 40px;
+        margin-top: -40px;
+      ">
+      HOW THE SYSTEM WORKS — FULL WORKFLOW
+      </h1>
+
+      <!-- Line -->
+      <hr style="
+        border: none;
+        height: 1px;
+        background-color: #bbb;
+        margin: 1rem 0;
+        width: 330px;
+      ">
+
+      <h3 style="
+        color: #555;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        font-weight: 100;
+      ">
+      <b>Step 1: Admin Registration & Login</b>
+      </h3>
+
+      <ul style="
+        margin-top: 10px;
+        padding-left: 20px;
+        font-size: 18px;
+        line-height: 1.6;
+        color: #444;
+      ">
+        <li>👤 Name</li>
+        <li>🔑 Username</li>
+        <li>🔐 Password</li>
+        <li>🛠️ Role → <b>Admin</b></li>
+      </ul>
+
+      <h3 style="
+          color: #555;
+        line-height: 1.6;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 100;
+      ">
+        After successful login, Admin gets access to:
+      </h3>
+
+      <ul style="
+        margin-top: 10px;
+        padding-left: 20px;
+        font-size: 18px;
+        line-height: 1.6;
+        color: #444;
+      ">
+        <li>📁 Clients Info</li>
+        <li>👥 Admin Panel</li>
+        <li>📌 Assignment Panel</li>
+        <li>📊 Dashboard</li>
+      </ul>
+    </div>
+
+      <!-- Right Side - Image -->
+    <div style="flex: 1; min-width: 300px; margin-top: -40px;margin-bottom: -50px;">
+      <img 
+        src="/stocks/4 s.jpg"
+        alt="Admin Panel Illustration"
+        style="
+          width: 100%;
+          height: auto;
+          display: block;
+          border-radius: 10px;
+          object-fit: cover;
+        "
+      >
+    </div>
+
+  </div>
+
+</section>
+
+<section id="sec7" style="background-color:#fff; padding:60px 20px; margin-top: 10px; margin-left: 10px;">
+
+  <div style="
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:2rem;
+    max-width:1200px;
+    margin:0 auto;
+    margin-top: -40px;
+  ">
+
+    <!-- Left Side Text -->
+    <div style="flex:1; min-width:300px;">
+
+      <h3 style="
+        color:#555;
+        margin-bottom:10px;
+        line-height:1.6;
+        font-weight:100;
+      ">
+        <b>Step 2: Users (Employees)</b>
+      </h3>
+
+      <hr style="
+        border:none;
+        height:1px;
+        background-color:#bbb;
+        margin:1rem 0;
+        width:320px;
+        margin-bottom:40px;
+        margin-top: 30px;
+      ">
+
+      <h3 style="
+           color: #555;
+        line-height: 1.6;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 100;
+      ">
+        Admin can add new staff members by creating user accounts.
+      </h3>
+
+      <ul style="
+        padding-left:20px;
+        font-size:18px;
+        line-height:1.6;
+        color:#444;
+        margin-bottom:20px;
+      ">
+        <li>👤 Name</li>
+        <li>🆔 Unique UserID</li>
+        <li>🧑‍💼 Role → User</li>
+        <li>🔐 User Panel Access</li>
+      </ul>
+
+      <h3 style="
+             color: #555;
+        line-height: 1.6;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 100;
+      ">
+        Users can only view their assigned tasks — they cannot modify any data.
+      </h3>
+
+    </div>
+
+    <!-- Right Side Image -->
+    <div style="flex:1; min-width:300px;">
+      <img 
+        src="/stocks/5 s.jpg"
+        alt="Admin Panel Illustration"
+        style="
+          width:100%;
+          height:auto;
+          display:block;
+          border-radius:10px;
+          object-fit:cover;
+        "
+      >
+    </div>
+
+  </div>
+
+</section>
+
+
+<section id="sec9" style="background-color: rgb(239, 239, 239); padding: 60px 20px;">
+
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: -40px;
+        margin-left: 10px;
+  ">
+
+    <!-- Left Side - Text -->
+    <div style="flex: 1; min-width: 300px;">
+
+      <h3 style="
+        color: #555;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        font-weight: 100;
+      ">
+      <b>Step 3: Assign Clients to Users</b>
+      </h3>
+
+      <!-- Mild Line -->
+      <hr style="
+        border: none;
+        height: 1px;
+        background-color: #ccc;
+        margin: 1rem 0;
+        width: 320px;
+        margin-top: 20px;
+      ">
+
+      <h3 style="
+             color: #555;
+        line-height: 1.6;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 100;
+      ">
+        Admin selects:
+      </h3>
+
+      <ul style="
+        margin-top: 10px;
+        padding-left: 20px;
+        font-size: 18px;
+        line-height: 1.6;
+        color: #444;
+        margin-top: -20px;
+      ">
+        <li>👤 Client</li>
+        <li>🧑‍💼 User</li>
+        <li>📅 Date</li>
+        <li>🗂️ Work Category</li>
+        <li>📝 Additional Notes</li>
+      </ul>
+
+      <p style="
+        color: #555;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        margin-top: 20px;
+      ">
+        After assignment:
+    </p>
+
+      <ul style="
+        margin-top: 10px;
+        padding-left: 20px;
+        font-size: 18px;
+        line-height: 1.6;
+        color: #444;
+        margin-top: -10px;
+      ">
+        <li>📌 The task immediately appears in the User Panel</li>
+        <li>📆 User sees the task in their daily schedule</li>
+        <li>✔️ User can mark tasks as Completed / Not Completed</li>
+        <li>💾 Assignments are saved in MongoDB and shown dynamically</li>
+      </ul>
+
+    </div>
+
+    <!-- Right Side - Image -->
+    <div style="flex: 1; min-width: 300px; margin-top: 20px;">
+      <img 
+        src="/stocks/6 s.jpg"
+        alt="Assign Clients Illustration"
+        style="
+          width: 100%;
+          height: auto;
+          display: block;
+          border-radius: 10px;
+          object-fit: cover;
+        "
+      >
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+<section id="sec8" style="background-color: rgb(255, 255, 255); padding: 60px 20px;">
+
+ <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: -40px;
+        margin-left: 10px;
+  ">
+
+    <!-- Left Side - Text -->
+    <div style="flex: 1; min-width: 300px;">
+
+      <h3 style="
+        color: #555;
+        margin-bottom: 40px;
+        line-height: 1.6;
+        font-weight: 100;
+        margin-top: 6px;
+      ">
+    <b>Step 4: Client Information</b>
+      </h3>
+
+      <!-- Mild Line -->
+      <hr style="
+        border: none;
+        height: 1px;
+        background-color: #bbb;
+        margin: 1rem 0;
+        width: 320px;
+        margin-top: -20px;
+        margin-bottom: 40px;
+      ">
+
+      <p style="
+        color: #555;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        margin-top: -20px;
+      ">
+        Admin can view a full client profile which includes:
+    </p>
+
+      <ul style="
+        margin-top: 10px;
+        padding-left: 20px;
+        font-size: 18px;
+        line-height: 1.6;
+        color: #444;
+        margin-top: 20px;
+        margin-bottom: 40px;
+  
+      ">
+        <li>👤 Assinged Client Name</li>
+        <li>👤 Assinged Client ID</li>
+        <li>🏢 Company Name</li>
+        <li>📂 Project / Work Type</li>
+      </ul>
+
+    <p style="
+        color: #555;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        margin-top: -20px;
+      ">
+        This data is saved securely in the backend database.
+</p>
+
+    </div>
+
+    <!-- Right Side - Image -->
+    <div style="flex: 1; min-width: 300px; margin-top: 20px;">
+      <img 
+        src="/stocks/7 s.jpg"
+        alt="Client Information Illustration"
+        style="
+          width: 100%;
+          height: auto;
+          display: block;
+          border-radius: 10px;
+          object-fit: cover;
+        "
+      >
+    </div>
+
+  </div>
+
+</section>
+
+<section id="sec10" style="background-color: rgb(239, 239, 239); padding: 60px 20px;">
+
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: -40px;
+        margin-left: 10px;
+  ">
+
+    <!-- Left Side - Text -->
+    <div style="flex: 1; min-width: 300px;">
+
+      <h3 style="
+        color: #555;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        font-weight: 100;
+      ">
+      <b>Step 5: Calendar-Based Schedule</b>
+      </h3>
+
+      <!-- Mild Line -->
+      <hr style="
+        border: none;
+        height: 1px;
+        background-color: #ccc;
+        margin: 1rem 0;
+        width: 320px;
+        margin-top: 20px;
+        margin-bottom: 40px;
+      ">
+
+     <p style="
+        color: #555;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 40px;
+        margin-top: -20px;
+      ">
+        The system provides a full calendar view for both Users and Admin:
+    </p>
+
+      <ul style="
+        margin-top: 10px;
+        padding-left: 20px;
+        font-size: 18px;
+        line-height: 1.6;
+        color: #444;
+        margin-top: -20px;
+      ">
+        <li>📌 Users see all assigned clients on each date</li>
+        <li>👨‍💼 Admin sees assignments for all users</li>
+        <li>🗓️ Clicking a date shows all tasks scheduled for that day</li>
+        <li>🔄 Smooth navigation between days</li>
+      </ul>
+
+    <p style="
+        color: #555;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        margin-top: 30px;
+      ">
+        This feature makes client and task management highly organized.
+     </p>
+
+    </div>
+
+    <!-- Right Side - Image -->
+    <div style="flex: 1; min-width: 300px; margin-top: -20px;">
+      <img 
+        src="/stocks/8 s.jpg"
+        alt="Calendar Schedule Illustration"
+        style="
+          width: 100%;
+          height: auto;
+          display: block;
+          border-radius: 10px;
+          object-fit: cover;
+        "
+      >
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+ <section id="sec9" style="background-color: rgb(255, 255, 255); padding: 60px 20px;">
+
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: -40px;
+        margin-left: 10px;
+  ">
+
+    <!-- Left Side - Text -->
+    <div style="flex: 1; min-width: 300px;">
+
+      <h3 style="
+        color: #555;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        font-weight: 100;
+        margin-bottom: 40px;
+      ">
+        <b>Step 6: Task Status Update</b>
+      </h3>
+
+      <!-- Mild Line -->
+      <hr style="
+        border: none;
+        height: 1px;
+        background-color: #ccc;
+        margin: 1rem 0;
+        width: 320px;
+        margin-top: -20px;
+      ">
+
+   <p style="
+        color: #555;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        margin-top: 20px;
+      ">
+        Users can update the status of each assigned client:
+  </p>
+      <ul style="
+        margin-top: -10px;
+        padding-left: 20px;
+        font-size: 18px;
+        line-height: 1.6;
+        color: #444;
+  
+      ">
+        <li>✔️ Completed</li>
+        <li>❌ Not Completed</li>
+        <li>⏳ Pending</li>
+      </ul>
+
+ <p style="
+        color: #555;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        margin-top: 30px;
+      ">
+        These updates are sent to the backend in real time.
+     </p>
+ <p style="
+        color: #555;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        margin-top: 20px;
+      ">
+
+        Admin can view:
+    </p>
+
+      <ul style="
+        margin-top: 5px;
+        padding-left: 20px;
+        font-size: 18px;
+        line-height: 1.6;
+        color: #444;
+        margin-top: -10px;
+      ">
+        <li>📅 Daily completion status</li>
+        <li>👨‍💼 Which user completed their tasks</li>
+        <li>📌 Which tasks are still pending</li>
+      </ul>
+
+    </div>
+
+    <!-- Right Side - Image -->
+    <div style="flex: 1; min-width: 300px; margin-top: -50px;margin-bottom: -50px;">
+      <img 
+        src="/stocks/9 s.jpg"
+        alt="Task Status Update Illustration"
+        style="
+          width: 100%;
+          height: auto;
+          display: block;
+          border-radius: 10px;
+          object-fit: cover;
+        "
+      >
+    </div>
+
+  </div>
+
+</section>
+
+
+  <section id="sec10" style="background-color: rgb(239, 239, 239); padding: 60px 20px;">
+
+  <div style="
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: -50px;
+        margin-left: 10px;
+  ">
+
+  <h3 style="
+      color: #444;
+      margin-bottom: 20px;
+      line-height: 1.6;
+      font-weight: 100;
+      font-size: 26px;
+      font-size: 40px;
+      margin-top: -90px;
+    "> <p>QUICK WORKFLOW SUMMARY</p>
+  </h3>
+  
+  <hr style="
+      border: none;
+      height: 1px;
+      background-color: #bbb;
+      margin: 1rem 0 2rem 0;
+      width: 260px;
+      margin-top: -20px;
+    ">
+ <p style="
+        color: #555;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        margin-top: 20px;
+      ">
+     A quick overview of how Admins manage clients and assignments, and how Users view and update their daily tasks.
+</p>
+
+    <!-- Responsive Table -->
+  <div style="
+      overflow-x: auto;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    ">
+    
+  <table style="
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+      ">
+
+  <thead>
+          <tr style="background: #f5f5f5;">
+            <th style="padding: 12px; text-align: left; color: #444; font-size: 18px;">Role</th>
+            <th style="padding: 12px; text-align: left; color: #444; font-size: 18px;">Action</th>
+            <th style="padding: 12px; text-align: left; color: #444; font-size: 18px;">Output</th>
+          </tr>
+  </thead>
+
+  <tbody>
+          <tr>
+            <td style="padding: 12px; color: #555;">👨‍💼 Admin</td>
+            <td style="padding: 12px; color: #555;">Adds clients</td>
+            <td style="padding: 12px; color: #555;">Clients saved in backend</td>
+          </tr>
+
+          <tr style="background: #fafafa;">
+            <td style="padding: 12px; color: #555;">👨‍💼 Admin</td>
+            <td style="padding: 12px; color: #555;">Adds employees</td>
+            <td style="padding: 12px; color: #555;">User accounts created</td>
+          </tr>
+
+          <tr>
+            <td style="padding: 12px; color: #555;">👨‍💼 Admin</td>
+            <td style="padding: 12px; color: #555;">Assigns clients to users</td>
+            <td style="padding: 12px; color: #555;">Tasks show on user’s calendar</td>
+          </tr>
+
+          <tr style="background: #fafafa;">
+            <td style="padding: 12px; color: #555;">👤 User</td>
+            <td style="padding: 12px; color: #555;">Views daily schedule</td>
+            <td style="padding: 12px; color: #555;">Sees clients for selected date</td>
+          </tr>
+
+          <tr>
+            <td style="padding: 12px; color: #555;">👤 User</td>
+            <td style="padding: 12px; color: #555;">Marks task status</td>
+            <td style="padding: 12px; color: #555;">Status updated in backend</td>
+          </tr>
+
+          <tr style="background: #fafafa;">
+            <td style="padding: 12px; color: #555;">👨‍💼 Admin</td>
+            <td style="padding: 12px; color: #555;">Checks task status</td>
+            <td style="padding: 12px; color: #555;">Views full user performance</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="sec9" style="background-color:#ffffff; padding:50px 20px;">
+<div
+style="
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: -50px;
+        margin-left: 10px;
+        margin-right: 10px;
+  ">
+    <h3 style="
+      color: #444;
+      margin-bottom: 20px;
+      line-height: 1.6;
+      font-weight: 100;
+      font-size: 40px;
+      margin-top: 30px;
+    ">DATA FLOW EXPLANATION</b>
+    </h3>
+
+   <hr style="
+      border: none;
+      height: 1px;
+      background-color: #bbb;
+      margin: 1rem 0 2rem 0;
+      width: 260px;
+    ">
+    
+
+  <div style="
+    max-width:900px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  ">
+
+    <!-- Frontend -->
+    <div style="
+      background:#f5f5f5;
+      padding:20px;
+      border-radius:12px;
+      border:1px solid #e5e5e5;
+    ">
+      <h3 style="font-size:20px; font-weight:600; margin-bottom:10px;">
+        Frontend (User Interface)
+      </h3>
+      <p style="font-size:15px; line-height:1.6;">
+        • Built using HTML, CSS & JavaScript  
+        <br>• Clean and responsive UI for Users & Admin  
+        <br>• LocalStorage used for theme & UI preferences  
+      </p>
+    </div>
+
+    <!-- Backend -->
+    <div style="
+      background:#f5f5f5;
+      padding:20px;
+      border-radius:12px;
+      border:1px solid #e5e5e5;
+    ">
+      <h3 style="font-size:20px; font-weight:600; margin-bottom:10px;">
+        Backend (Server)
+      </h3>
+      <p style="font-size:15px; line-height:1.6;">
+        • Developed using Node.js & Express.js  
+        <br>• Handles authentication & authorization  
+        <br>• CRUD operations for Users & Clients  
+        <br>• Assignments & Calendar Scheduling  
+        <br>• Task status updates  
+      </p>
+    </div>
+
+    <!-- Database -->
+    <div style="
+      background:#f5f5f5;
+      padding:20px;
+      border-radius:12px;
+      border:1px solid #e5e5e5;
+    ">
+      <h3 style="font-size:20px; font-weight:600; margin-bottom:10px;">
+        Database (MongoDB)
+      </h3>
+      <p style="font-size:15px; line-height:1.6;">
+        • Stores Users & Clients  
+        <br>• Stores Assignments  
+        <br>• Saves Task Status updates  
+        <br>• Contains Admin data  
+      </p>
+    </div>
+
+  </div>
+  </div>
+</section>
+
+
+
+<section id="sec10" style="background-color:#f0f0f0; padding:50px 20px;">
+
+    <div
+style="
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: -50px;
+        margin-left: 10px;
+        margin-right: 10px;
+  ">
+    <h3 style="
+      color: #444;
+      margin-bottom: 20px;
+      line-height: 1.6;
+      font-weight: 100;
+      font-size: 40px;
+      margin-top: 20px;
+    ">Technology Stack</h3>
+
+    <hr style="
+      border: none;
+      height: 1px;
+      background-color: #bbb;
+      margin: 1rem 0 2rem 0;
+      width: 260px;
+    ">
+
+    <div style="
+      max-width:900px;
+      margin:auto;
+      overflow-x:auto;
+    ">
+
+        <table style="
+          width:100%;
+          border-collapse:collapse;
+          background:#ffffff;
+          border-radius:12px;
+          overflow:hidden;
+          border:1px solid #e5e5e5;
+          font-size:15px;
+        ">
+            <thead>
+                <tr style="background:#f5f5f5;">
+                    <th style="padding:12px; text-align:left; border-bottom:1px solid #ddd;">Layer</th>
+                    <th style="padding:12px; text-align:left; border-bottom:1px solid #ddd;">Technologies Used</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td style="padding:12px; border-bottom:1px solid #eee; font-weight:600;">
+                        Frontend
+                    </td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;">
+                        HTML5, CSS3, JavaScript  
+                        <br>Responsive UI  
+                        <br>LocalStorage for UI State
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:12px; border-bottom:1px solid #eee; font-weight:600;">
+                        Backend
+                    </td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;">
+                        Node.js, Express.js  
+                        <br>API Handling  
+                        <br>Authentication (JWT)
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:12px; border-bottom:1px solid #eee; font-weight:600;">
+                        Database
+                    </td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;">
+                        MongoDB  
+                        <br>Mongoose ODM
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:12px; border-bottom:1px solid #eee; font-weight:600;">
+                        Packages
+                    </td>
+                    <td style="padding:12px; border-bottom:1px solid #eee;">
+                        bcryptjs, JWT  
+                        <br>axios, cors  
+                        <br>cookie-parser
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:12px; font-weight:600;">
+                        Storage
+                    </td>
+                    <td style="padding:12px;">
+                        LocalStorage (UI State)  
+                        <br>MongoDB (Application Data)
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+  </div>
+
+</section>
+
+
+<section id="sec9" style="background-color:#ffffff; padding:50px 20px;margin-bottom: -60px;">
+
+  <div
+    style="
+      max-width: 1200px;
+      margin: 0 auto;
+      margin-top: -50px;
+      margin-left: 10px;
+      margin-right: 10px;
+    ">
+    <h3 style="
+      color:#444;
+      margin-bottom:20px;
+      line-height:1.6;
+      font-weight:100;
+      font-size:40px;
+      margin-top: 20px;
+    ">SUMMARY</h3>
+
+    <hr style="
+      border:none;
+      height:1px;
+      background-color:#bbb;
+      margin:1rem 0 2rem 0;
+      width:260px;
+    ">
+
+    <div style="
+      max-width:900px;
+      margin:auto;
+      background:#f9f9f9;
+      padding:25px;
+      border-radius:12px;
+      border:1px solid #e5e5e5;
+      font-size:16px;
+      line-height:1.7;
+      color:#555;
+    ">
+
+        <p>
+          The Schedule System is a powerful internal tool designed to simplify and streamline
+          daily client management workflows. It helps businesses and teams stay organized
+          with a clear and efficient structure.
+        </p>
+
+        <ul style="margin-top:15px; padding-left: 10px; line-height:1.8;list-style: none;">
+            <li>✔ Organized scheduling</li>
+            <li>✔ Easy client assignment</li>
+            <li>✔ Calendar-based user panel</li>
+            <li>✔ Real-time updates</li>
+            <li>✔ Centralized management</li>
+        </ul>
+
+        <p style="margin-top:15px;">
+          This project demonstrates how modern web technologies can solve real-world
+          team coordination challenges through a simple, elegant, and effective system.
+        </p>
+
+        <!-- SITE LINK -->
+        <div style="margin-top:20px; text-align: center;">
+          <a href="https://schedulesystem.netlify.app/" target="_blank" style="
+            text-decoration: none;
+            background-color: #000000;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 500;
+          ">
+            Visit Site
+          </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+        <!-- <section id="sec9" style="background-color: rgb(255, 255, 255);">
+      <div style="padding: 100px;"></div>
+    </section>
+
+
+    <section id="sec10" style="background-color: rgb(239, 239, 239);">
+      <div style="padding: 100px;"></div>
+    </section> -->
+
+
+    <footer style="
+  position: relative;
+  background-color: rgb(239, 239, 239);
+  padding-top: 40px;
+  margin-top: 70px;
+  color: #000000;
+  text-align: center;
+  border-top-left-radius: 40px;
+  border-top-right-radius: 40px;
+  padding-top: -10px;
+">
+
+  <!-- Up Arrow Circle -->
+<div id="goTop" style="
+  width: 90px;
+  height: 45px;
+  background: #fff;
+  color: #bdbdbd;
+  border-top-left-radius: 90px;
+  border-top-right-radius: 90px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  position: absolute;
+  top: -22px; 
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: 0.3s;
+">
+  ^
+</div>
+
+
+  <p style="padding-bottom: 30px;"></p>
+</footer>
+
+    <script>
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+const navOverlay = document.getElementById('navOverlay');
+
+// Open nav
+function openNav() {
+  mainNav.classList.add('open');
+  mainNav.setAttribute('aria-hidden', 'false');
+  navOverlay.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+// Close nav
+function closeNav() {
+  mainNav.classList.remove('open');
+  mainNav.setAttribute('aria-hidden', 'true');
+  navOverlay.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// Toggle button
+menuToggle.addEventListener('click', () => {
+  const navIsOpen = mainNav.classList.contains('open');
+  navIsOpen ? closeNav() : openNav();
+});
+
+// CLOSE when any nav link is clicked (INSTANT redirect)
+mainNav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    closeNav();          
+  });
+});
+
+// Close when clicking overlay
+navOverlay.addEventListener('click', closeNav);
+
+// ESC key closes nav
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeNav();
+});
+
+
+// ✅ FIX 1: Close when clicking inside nav but NOT on a link
+mainNav.addEventListener('click', (e) => {
+  if (!e.target.closest('a')) {
+    closeNav();
+  }
+});
+
+// ✅ FIX 2: Close when clicking outside the nav (failsafe)
+document.addEventListener('click', (e) => {
+  const isOpen = mainNav.classList.contains('open');
+
+  // If click is outside nav AND outside toggle button → close
+  if (isOpen && 
+      !e.target.closest('#mainNav') && 
+      !e.target.closest('#menuToggle')) {
+    closeNav();
+  }
+});
+
+
+
+// Close when clicking overlay
+navOverlay.addEventListener('click', closeNav);
+
+navOverlay.addEventListener('click', closeNav);
+
+  document.getElementById("goTop").addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+
+//carousel 1 
+const carousel = document.getElementById('carouselSwipe');
+const fill = document.getElementById('progressFill');
+
+// Minimum starting fill = 5%
+const MIN_START = 5;
+
+function updateFill() {
+  const totalScroll = carousel.scrollWidth - carousel.clientWidth;
+
+  let pct = (carousel.scrollLeft / totalScroll) * 100;
+
+  // Always keep at least 5%
+  pct = Math.max(MIN_START, pct);
+
+  fill.style.width = pct + "%";
+}
+
+// Set initial 5% on load
+window.addEventListener("load", () => {
+  fill.style.width = MIN_START + "%";
+});
+
+carousel.addEventListener("scroll", updateFill, { passive: true });
+
+
+//carousel 2 
+const adminCarousel = document.getElementById('carouselSwipeAdmin');
+const adminFill = document.getElementById('progressFillAdmin');
+const MIN_START_ADMIN = 5;
+
+function updateAdminFill() {
+  const totalScroll = adminCarousel.scrollWidth - adminCarousel.clientWidth;
+  let pct = (adminCarousel.scrollLeft / totalScroll) * 100;
+  pct = Math.max(MIN_START_ADMIN, pct);
+  adminFill.style.width = pct + "%";
+}
+
+window.addEventListener("load", () => {
+  adminFill.style.width = MIN_START_ADMIN + "%";
+});
+
+adminCarousel.addEventListener("scroll", updateAdminFill, { passive: true });
+
+
+  
+
+    </script>
+</body>
+</html>

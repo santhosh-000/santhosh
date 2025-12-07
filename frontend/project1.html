@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santhohs's Porfolio</title>
+    <style>
+    :root{
+      --bg:#ffffff;
+      --hero-bg:#fcfcfc;
+      --card:#f7f7f8;
+      --projects-bg:#fafafa;
+      --footer-bg:#f9f9f9;
+      --muted:#444444;
+      --accent:#000000;
+      --glass: rgba(0,0,0,0.03);
+      --glass-2: rgba(0,0,0,0.02);
+      --glass-border: rgba(0,0,0,0.06);
+      --chip-bg: rgba(0,0,0,0.03);
+      --shadow: 0 8px 30px rgba(0,0,0,0.06);
+      --max-width:1200px;
+      color-scheme: light;
+    }
+
+    /* Reset / base */
+    *{box-sizing:border-box;}
+    html,body{height:100%; margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; -webkit-tap-highlight-color: transparent;}
+    body{background:var(--bg); color:var(--muted); line-height:1.45; -webkit-font-smoothing:antialiased;}
+    a{color:inherit; text-decoration:none; outline-offset:3px;}
+    img{max-width:100%; display:block; height:auto;}
+    .wrap{max-width:var(--max-width); margin:28px auto; padding:22px;}
+    
+/* Header */
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      position:fixed; top:0; left:0; right:0; z-index:160;
+      padding:12px 22px; background:linear-gradient(180deg, rgba(0,0,0,0.95), rgba(0,0,0,0.95));
+      color:#fff; box-shadow:0 6px 20px rgba(0,0,0,0.15);
+      backdrop-filter: blur(4px);
+    }
+
+    .brand{display:flex; align-items:center; gap:12px;}
+    .brand .icon{
+      width:44px; height:44px; border-radius:10px; overflow:hidden;
+      display:grid; place-items:center; background:linear-gradient(135deg,#ffffff,#eeeeee);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    .brand .icon img{width:100%; height:100%; object-fit:cover; display:block;}
+    .brand .brand-text{display:none; font-weight:600; letter-spacing:0.2px; color:var(--muted); margin-left:4px;}
+
+    nav.desktop-nav{display:flex; align-items:center; gap:14px;align-items: center}
+    nav.desktop-nav a{
+      color:#fff; padding:8px 10px; border-radius:8px; font-weight:600; position:relative;align-items: center
+    }
+    nav.desktop-nav a:focus{box-shadow:0 0 0 3px rgba(255,255,255,0.08);align-items: center}
+
+    .menu-btn{
+      display:none; width:44px; height:44px; border-radius:8px; background:transparent;
+      border:1px solid rgba(255,255,255,0.06); display:grid; place-items:center; cursor:pointer;align-items: center;
+    }
+    .menu-btn svg{display:block;}
+
+    @media (max-width:1100px){
+      :root{ --max-width:960px; }
+      .projects-grid{grid-template-columns: repeat(2, 1fr);}
+    }
+
+    @media (max-width:780px){
+      header{padding:10px 16px;}
+      .brand .brand-text{display:inline-block; color:var(--muted);}
+      .menu-btn{display:grid;}
+      nav.desktop-nav{display:none;}
+      .hero{flex-direction:column; align-items:center; text-align:center; padding-top:42px;}
+      .profile{margin-top:-72px;}
+      .info{width:100%;}
+      .projects-grid{grid-template-columns: 1fr;}
+      .project-media{height:140px;}
+      .avatar{width:130px;height:130px;}
+    }
+
+    @media (max-width:420px){
+      :root{ --max-width:420px; }
+      .wrap{padding:14px;}
+      .hero{padding:22px;}
+      .avatar{width:110px;height:110px;}
+      .project-media{height:120px;}
+      .name{font-size:20px;}
+      .project-toggle{padding:6px;}
+    }
+
+    /* Mobile nav (top shutter) */
+    nav.mobile-drawer{
+      display:flex; position:fixed; left:0; top:0; right:0;
+      transform: translateY(-110%);
+      transition: transform .36s cubic-bezier(.22,.9,.32,1);
+      background: linear-gradient(180deg, rgba(0,0,0,0.98), rgba(0,0,0,0.99));
+      border-bottom:1px solid rgba(255,255,255,0.06); padding:12px 12px 18px;
+      box-shadow:0 12px 30px rgba(0,0,0,0.18); z-index:170;
+      flex-direction:column; gap:8px; align-items:stretch;
+      will-change: transform; align-items:center;
+      min-height:160px;
+    }
+    nav.mobile-drawer.open{ transform: translateY(0); }
+
+    nav.mobile-drawer a{display:block; color:#fff; padding:12px 14px; border-radius:10px; font-weight:700; width:100%; text-align:center;}
+    nav.mobile-drawer a:focus{box-shadow:0 0 0 4px rgba(255,255,255,0.06);}
+
+    .mobile-meta{display:flex; gap:10px; margin-top:8px; padding-top:8px; border-top:1px dashed rgba(255,255,255,0.06); justify-content:flex-start; width:100%; padding-left:4px;}
+    .mobile-meta a{display:inline-flex; align-items:center; justify-content:center; width:42px;height:42px; border-radius:8px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); color:#fff; text-decoration:none;}
+
+    .nav-overlay{display:none; position:fixed; inset:0; z-index:165; background: rgba(0,0,0,0.45); opacity:0; transition: opacity .24s ease;}
+    .nav-overlay.active{display:block; opacity:1;}
+
+    /* remove underline pseudo-element effect (explicit) */
+    nav a::after{ display:none !important; }
+
+    /* accessibility helpers */
+    .sr-only{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+    :focus{outline: none;}
+    button:focus, a:focus{outline: 3px solid rgba(0,0,0,0.08); outline-offset:3px;}
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce) {
+      *{transition:none !important; animation:5s !important;}
+    }
+
+    @media (min-width: 768px) {
+  .mobile-menu {
+    display: none !important;
+  }
+  .menu-btn {
+    display: none !important;
+  }
+}
+
+    </style>
+
+</head>
+<body>
+  
+    <header>
+      <div class="brand" aria-hidden="true">
+        <div class="icon" title="Logo">
+          <!-- update path if you have a real logo file -->
+          <img src="/stocks/Untitled design (1).jpg" alt="Santhosh logo" onerror="this.style.display='none'">
+        </div>
+        <div class="brand-text">Santhosh</div>
+      </div>
+
+      <!-- Desktop nav -->
+      <nav class="desktop-nav" role="navigation" aria-label="Main navigation">
+   <a href="/about.html">About</a>
+        <a href="/tech.html">Tech</a>
+        <a href="/project.html">Projects</a>
+        <a href="/index.html#contact">Contact</a>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <button class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="mainNav" title="Toggle menu" aria-label="Toggle menu" style="margin-right: 50px;">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="18" height="2" rx="1" fill="white" opacity="0.95"/><rect y="5" width="13" height="2" rx="1" fill="white" opacity="0.95"/><rect y="10" width="18" height="2" rx="1" fill="white" opacity="0.95"/>
+        </svg>
+      </button>
+
+      <!-- Mobile drawer (same links duplicated for clarity & keyboard focus within drawer) -->
+      <nav id="mainNav" class="mobile-drawer" role="navigation" aria-label="Mobile navigation" aria-hidden="true">
+  <a href="/about.html">About</a>
+        <a href="/tech.html">Tech</a>
+        <a href="/project.html">Projects</a>
+        <a href="/index.html#contact">Contact</a>
+
+        <div class="mobile-meta" aria-hidden="false">
+          <a href="https://www.linkedin.com/in/santhosh" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="18" height="18"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6 1.1 6 0 4.88 0 3.5 0 2.12 1.12 1 2.5 1c1.38 0 2.48 1.12 2.48 2.5zM.12 8.98h4.72V24H.12V8.98zM9.98 8.98h4.52v2.04h.06c.63-1.19 2.18-2.44 4.48-2.44 4.79 0 5.68 3.16 5.68 7.27V24h-4.72v-7.06c0-1.68-.03-3.85-2.34-3.85-2.34 0-2.7 1.83-2.7 3.73V24H9.98V8.98z" fill="currentColor"/></svg>
+          </a>
+          <a href="https://github.com/santhosh" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="18" height="18"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.96 3.22 9.16 7.69 10.64.56.1.77-.24.77-.54 0-.26-.01-.95-.01-1.86-3.13.68-3.79-1.5-3.79-1.5-.51-1.31-1.25-1.66-1.25-1.66-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.17 1.71 1.17 1.01 1.73 2.65 1.23 3.29.94.1-.73.39-1.23.71-1.51-2.5-.28-5.12-1.25-5.12-5.57 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.42.11-2.96 0 0 .95-.31 3.11 1.16a10.8 10.8 0 012.83-.38c.96.01 1.93.13 2.83.38 2.15-1.47 3.11-1.16 3.11-1.16.61 1.54.23 2.68.11 2.96.72.8 1.16 1.79 1.16 3.02 0 4.33-2.63 5.29-5.13 5.57.4.34.75 1.01.75 2.04 0 1.47-.01 2.66-.01 3.02 0 .3.21.65.78.54 4.47-1.48 7.69-5.68 7.69-10.64C23.25 5.48 18.27.5 12 .5z" fill="currentColor"/></svg>
+          </a>
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="18" height="18">
+              <path d="M12 2v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7 9l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="3" y="2" width="18" height="20" rx="2" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </a>
+        </div>
+      </nav>
+    </header>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+<section style="padding: 2rem;margin-top: 50px;margin-bottom: -50px;">
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  ">
+    <!-- Left side: Text -->
+    <div style="flex: 1; min-width: 300px;">
+  <h1 style="color: #000000; margin-bottom: 1rem; font-weight: 100; font-size: 40px;">
+  Smart Entry Validation system
+</h1>
+
+<!-- Mild horizontal line -->
+<hr style="border: none; height: 1px; background-color: #ccc; margin: 1rem 0; width: 390px;">
+
+<p style="  color:#555;
+        line-height:1.7;
+        font-size:18px;
+        margin-bottom:15px;">
+  The Smart Entry Validation System is a QR Code–based web application designed to automate and streamline the process of validating students or employees during bus or institutional entry.
+</p>
+</div>
+
+    <!-- Right side: Image -->
+    <div style="flex: 1; min-width: 300px; margin-top: -50px;">
+      <img src="/stocks/Landing page.jpg" alt="" style="width: 100%; height: auto; display: block; border-radius: 8px;margin-bottom: -35px;">
+    </div>
+  </div>
+</section>
+
+
+<section id="sec2" style="padding: 2rem; margin-top: 50px; background-color: rgb(239, 239, 239);">
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  ">
+
+    <!-- LEFT SIDE: TEXT -->
+    <div style="flex: 1; min-width: 300px;margin-bottom: -40px;">
+      
+      <h1 style="color: #000000; margin-bottom: 1rem; font-weight: 100; font-size: 40px;margin-top: -10px;">
+        Project Purpose
+      </h1>
+
+      <!-- Mild line -->
+      <hr style="border: none; height: 1px; background-color: #ccc; margin: 1rem 0; width: 390px;">
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px; margin-bottom: 20px;">
+        Traditional entry verification methods — like manual ID checks, name lists, or attendance sheets —
+        are slow, inefficient, and prone to errors. The Smart Entry Validation System replaces these outdated
+        methods using a modern QR code–based authentication system with a simple admin-user model.
+      </p>
+
+      <h3 style="font-size: 22px; color: #444; margin-bottom: 15px; font-weight: 600;">
+        The goal is to:
+      </h3>
+
+      <ul style="
+        list-style: none;
+        padding-left: 0;
+        color: #555;
+        font-size: 18px;
+        line-height: 1.8;
+      ">
+        <li>✅ Ensure security by validating authorized users only.</li>
+        <li>🚍 Simplify daily bus entry operations.</li>
+        <li>📱 Make validation contactless and fast.</li>
+        <li>📊 Keep digital attendance records automatically.</li>
+        <li>🌐 Reduce paper-based administration.</li>
+      </ul>
+
+    </div>
+
+    <!-- RIGHT SIDE: IMAGE -->
+    <!-- <div style="flex: 1; min-width: 300px; margin-top: -40px;">
+      <img src="/frontend/stocks/1st img.jpg" 
+           alt="" 
+           style="width: 100%; height: auto; display: block; border-radius: 8px;">
+    </div> -->
+
+  </div>
+</section>
+
+
+
+
+  <section id="sec3" style="padding: 2rem; margin-top: 50px; background-color: #ffffff;margin-bottom: -85px;">
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  ">
+
+    <!-- LEFT SIDE: TEXT -->
+    <div style="flex: 1; min-width: 300px;margin-bottom: -10px;">
+
+      <h1 style="color: #000000; margin-bottom: 1rem; font-weight: 100; font-size: 35px; margin-top: -60px;">
+        SYSTEM ROLES AND STRUCTURE
+      </h1>
+
+      <!-- Mild line -->
+      <hr style="border: none; height: 1px; background-color: #ccc; margin: 1rem 0; width: 390px;">
+
+      <h3 style="font-size: 22px; color: #444; margin-bottom: 10px; font-weight: 600;">
+        1. User (Student)
+      </h3>
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px; margin-bottom: 20px;">
+        The User represents a student or passenger. Each User receives a unique QR code during registration, 
+        which acts as their digital ID for bus or campus entry validation.
+      </p>
+
+      <h3 style="font-size: 20px; color: #444; margin-bottom: 10px; font-weight: 600;">
+        User Actions:
+      </h3>
+
+      <ul style="
+        list-style: none;
+        padding-left: 0;
+        color: #555;
+        font-size: 18px;
+        line-height: 1.8;
+      ">
+        <li>✔ Register with personal details.</li>
+        <li>✔ Receive a unique QR code.</li>
+        <li>✔ Show the QR code when boarding the bus for validation.</li>
+      </ul>
+
+    </div>
+
+    <!-- RIGHT SIDE: IMAGE -->
+    <div style="flex: 1; min-width: 300px; margin-top: -40px;">
+      <img src="/stocks/1st img.jpg" 
+           alt="User Panel Preview" 
+           style="width: 100%; height: auto; display: block; border-radius: 8px;">
+    </div>
+
+  </div>
+</section>
+
+
+
+<section id="sec4" style="padding: 2rem; margin-top: 50px; background-color: rgb(239, 239, 239);margin-bottom: -85px;">
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  ">
+
+    <!-- LEFT SIDE: TEXT -->
+    <div style="flex: 1; min-width: 300px;margin-top: -30px;margin-bottom: -10px;">
+
+      <h3 style="font-size: 22px; color: #444; margin-bottom: 10px; font-weight: 600;">
+      2. Admin (Staff)
+      </h3>
+
+      <!-- Mild line -->
+      <hr style="border: none; height: 1px; background-color: #ccc; margin: 1rem 0; width: 390px;">
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px; margin-bottom: 20px;">
+        The Admin manages scanning, validation, attendance, and organization data. Admins have special 
+        permissions that allow them to validate users, update institutional details, and monitor entry activity 
+        through the Admin Panel.
+      </p>
+
+      <h3 style="font-size: 20px; color: #444; margin-bottom: 10px; font-weight: 600;">
+        Admin Actions:
+      </h3>
+
+      <ul style="
+        list-style: none;
+        padding-left: 0;
+        color: #555;
+        font-size: 18px;
+        line-height: 1.8;
+      ">
+        <li>✔ Register as Admin.</li>
+        <li>✔ Edit organization information.</li>
+        <li>✔ Access QR Scanner to validate users.</li>
+        <li>✔ View attendance and validation results.</li>
+      </ul>
+
+    </div>
+
+    <!-- RIGHT SIDE: IMAGE -->
+    <div style="flex: 1; min-width: 300px; margin-top: -40px;">
+      <img src="/stocks/2nd img.jpg" 
+           alt="Admin Panel" 
+           style="width: 100%; height: auto; display: block; border-radius: 8px;">
+    </div>
+
+  </div>
+</section>
+
+
+
+<section id="sec5" style="padding: 2rem; margin-top: 50px; background-color: #ffffff;margin-bottom: -50px;">
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  ">
+
+    <!-- LEFT SIDE: TEXT -->
+    <div style="flex: 1; min-width: 300px;">
+
+      <h1 style="color: #000000; margin-bottom: 1rem; font-weight: 100; font-size: 40px;margin-top: -5px;">
+      HOW THE SYSTEM WORKS  
+      </h1>
+
+      <!-- Mild line -->
+      <hr style="border: none; height: 1px; background-color: #ccc; margin: 1rem 0; width: 390px;">
+
+      <h2 style="font-size: 26px; color: #333; margin-bottom: 15px; font-weight: 600;">
+       Step 1: Registration Process
+      </h2>
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px; margin-bottom: 20px;">
+        Both Admin and User can register through the registration page.  
+        The system collects basic information and assigns roles based on the selected user type.
+      </p>
+
+      <h3 style="font-size: 22px; color: #444; margin-bottom: 10px; font-weight: 600;">
+        For User:
+      </h3>
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px;">
+        The student enters the following details:
+      </p>
+
+      <ul style="
+        list-style: none;
+        padding-left: 0;
+        color: #555;
+        font-size: 18px;
+        line-height: 1.8;
+        margin-bottom: 15px;
+      ">
+        <li>• Name</li>
+        <li>• ID</li>
+        <li>• Bus Number</li>
+        <li>• Password</li>
+        <li>• Role → User</li>
+      </ul>
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px;">
+        Once submitted, the system automatically generates a unique QR code that contains the student’s details
+        (ID, Name, Bus No).  
+        This QR code acts as a digital identity card for daily bus entry.
+      </p>
+
+    </div>
+
+    <!-- RIGHT SIDE: IMAGE -->
+    <div style="flex: 1; min-width: 300px; margin-top: -40px;">
+      <img src="/stocks/3rd img.jpg" 
+           alt="User Registration" 
+           style="width: 100%; height: auto; display: block; border-radius: 8px;">
+    </div>
+
+  </div>
+</section>
+
+
+
+<section id="sec6" style="padding: 2rem; margin-top: 50px; background-color: rgb(239, 239, 239);">
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  ">
+
+    <!-- LEFT SIDE: TEXT -->
+    <div style="flex: 1; min-width: 300px;">
+
+      <h3 style="font-size: 26px; color: #444; margin-bottom: 10px; font-weight: 600;margin-top: -10px;">
+        Step 2: Organization Management (Admin Panel)
+      </h3>
+
+      <!-- Mild Line -->
+      <hr style="border: none; height: 1px; background-color: #ccc; margin: 1rem 0; width: 390px;">
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px;">
+        The Admin Panel gives administrators full control to manage essential organization information such as:
+      </p>
+
+      <ul style="
+        list-style: none;
+        padding-left: 0;
+        color: #555;
+        font-size: 18px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+      ">
+        <li>• Organization Name</li>
+        <li>• Address</li>
+        <li>• Bus Route / Bus Number</li>
+        <li>• Timing Information</li>
+      </ul>
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px; margin-bottom: 20px;">
+        All these editable fields are stored safely in the browser’s Local Storage (Chrome LocalStorage).
+      </p>
+
+      <p style="background: #ffffff; padding: 15px; border-radius: 6px; font-size: 17px; color: #444; line-height: 1.6;">
+        💡 <strong>Note:</strong>  
+        No cloud database is used for these organization settings.  
+        They are stored locally for simplicity, speed, and offline access.
+      </p>
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px; margin-top: 15px;">
+        This makes the system ideal for small institutions that need a lightweight and offline-capable management tool.
+      </p>
+
+    </div>
+
+    <!-- RIGHT SIDE: IMAGE -->
+    <div style="flex: 1; min-width: 300px; margin-top: -40px;">
+      <img src="/stocks/4th img.jpg" 
+           alt="Organization Form Admin Panel" 
+           style="width: 100%; height: auto; display: block; border-radius: 8px;">
+    </div>
+
+  </div>
+</section>
+
+
+
+  <section id="sec7" style="padding: 2rem; margin-top: 50px; background-color: rgb(255, 255, 255);margin-bottom: -50px;">
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  ">
+
+    <!-- LEFT SIDE: TEXT -->
+    <div style="flex: 1; min-width: 300px;">
+
+      <h3 style="font-size: 26px; color: #444; margin-bottom: 10px; font-weight: 600; margin-top: -50px;">
+        Step 3: QR Code Scanning and Validation
+      </h3>
+
+      <!-- Mild Line -->
+      <hr style="border: none; height: 1px; background-color: #ccc; margin: 1rem 0; width: 390px;">
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px;">
+        When a student boards the bus, the validation process happens instantly:
+      </p>
+
+      <ul style="
+        list-style: none;
+        padding-left: 0;
+        color: #555;
+        font-size: 18px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+      ">
+        <li>• The student shows their QR code on their device.</li>
+        <li>• The Admin scans it using the Scanner Page (Admin Panel).</li>
+        <li>• The system decodes the QR to retrieve student details.</li>
+        <li>• The student's Bus Number is compared with the Admin’s Bus Number.</li>
+      </ul>
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px;">
+        Based on this comparison:
+      </p>
+
+      <ul style="
+        list-style: none;
+        padding-left: 0;
+        color: #555;
+        font-size: 18px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+      ">
+        <li>• ✅ <strong>Match:</strong> Validation Success (Valid User)</li>
+        <li>• ❌ <strong>Mismatch:</strong> Validation Failed (Invalid User)</li>
+      </ul>
+
+      <p style="background: #ffffff; padding: 15px; border-radius: 6px; font-size: 17px; color: #444; line-height: 1.6;">
+        💡 <strong>Note:</strong><br>
+        The validation result is shown instantly with clear visual indicators — green for valid and red for invalid.
+      </p>
+
+    </div>
+
+    <!-- RIGHT SIDE: IMAGE -->
+    <div style="flex: 1; min-width: 300px; margin-top: -40px;">
+      <img src="/stocks/5th img .jpg" 
+           alt="QR Scanner Validation Panel" 
+           style="width: 100%; height: auto; display: block; border-radius: 8px;">
+    </div>
+
+  </div>
+</section>
+
+
+
+<section id="sec8" style="padding: 2rem; margin-top: 50px; background-color: rgb(239, 239, 239);">
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  ">
+
+    <!-- LEFT SIDE: TEXT -->
+    <div style="flex: 1; min-width: 300px;">
+
+      <h3 style="font-size: 26px; color: #444; margin-bottom: 10px; font-weight: 600; margin-top: -10px;">
+        Step 4: Attendance Recording
+      </h3>
+
+      <!-- Mild Line -->
+      <hr style="border: none; height: 1px; background-color: #ccc; margin: 1rem 0; width: 390px;">
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px;">
+        Every time a QR code is successfully validated, the system automatically records the student as:
+      </p>
+
+      <ul style="
+        list-style: none;
+        padding-left: 0;
+        color: #555;
+        font-size: 18px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+      ">
+        <li>• <strong>Present</strong> for that day</li>
+      </ul>
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px; margin-bottom: 20px;">
+        The Admin can easily view detailed daily attendance reports directly from the Admin Panel.
+      </p>
+
+      <p style="background: #ffffff; padding: 15px; border-radius: 6px; font-size: 17px; color: #444; line-height: 1.6;">
+        💡 <strong>Note:</strong><br>
+        Attendance is securely stored using backend APIs with <strong>MongoDB</strong>, allowing long-term record keeping and preventing data loss.
+      </p>
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px; margin-top: 15px;">
+        This ensures accurate tracking of daily validations without manual attendance sheets.
+      </p>
+
+    </div>
+
+    <!-- RIGHT SIDE: IMAGE -->
+    <div style="flex: 1; min-width: 300px; margin-top: -40px;">
+      <img src="/stocks/6th img .jpg" 
+           alt="Attendance Admin Panel" 
+           style="width: 100%; height: auto; display: block; border-radius: 8px;">
+    </div>
+
+  </div>
+</section>
+
+
+   <section id="sec9" style="padding: 2rem; margin-top: 50px; background-color: rgb(255, 255, 255);">
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  ">
+
+    <!-- LEFT SIDE: TEXT -->
+    <div style="flex: 1; min-width: 300px;">
+
+
+       <h1 style="color: #000000; margin-bottom: 1rem; font-weight: 100; font-size: 40px;margin-top: -60px;">
+        Data Flow Explanation
+      </h1>
+
+      <!-- Mild Line -->
+      <hr style="border: none; height: 1px; background-color: #ccc; margin: 1rem 0; width: 390px;">
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px;">
+        The Smart Entry Validation System operates using a clear and efficient three-layer architecture:
+      </p>
+
+      <!-- Frontend Section -->
+      <p style="font-size: 20px; color: #333; font-weight: 600; margin-top: 20px;">🎨 Frontend (User Interface)</p>
+      <ul style="
+        list-style: none;
+        padding-left: 0;
+        color: #555;
+        font-size: 18px;
+        line-height: 1.8;
+      ">
+        <li>• Developed using HTML, CSS, and JavaScript.</li>
+        <li>• Handles registration, QR generation, and scanning.</li>
+        <li>• Uses LocalStorage to maintain admin organization settings.</li>
+      </ul>
+
+      <!-- Backend Section -->
+      <p style="font-size: 20px; color: #333; font-weight: 600; margin-top: 20px;">🖥️ Backend (Server)</p>
+      <ul style="
+        list-style: none;
+        color: #555;
+        padding-left: 0;
+        font-size: 18px;
+        line-height: 1.8;
+      ">
+        <li>• Built with Node.js and Express.js.</li>
+        <li>• Manages authentication, QR data creation, and attendance logs.</li>
+        <li>• Handles API communication with MongoDB.</li>
+      </ul>
+
+      <!-- Database Section -->
+      <p style="font-size: 20px; color: #333; font-weight: 600; margin-top: 20px;">🗄️ Database (MongoDB)</p>
+      <ul style="
+        list-style: none;
+        color: #555;
+        padding-left: 0;
+        font-size: 18px;
+        line-height: 1.8;
+      ">
+        <li>• Stores users, admin details, and attendance records.</li>
+        <li>• Each record includes ID, role, bus number, and timestamps.</li>
+      </ul>
+
+      <!-- Technology Table -->
+      <div style="
+        margin-top: 20px;
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 8px;
+        overflow-x: auto;
+      ">
+        <table style="width: 100%; border-collapse: collapse; font-size: 17px; color: #444;">
+          <thead>
+            <tr style="background: #eee;">
+              <th style="padding: 10px; text-align: left; border-bottom: 1px solid #ddd;">Layer</th>
+              <th style="padding: 10px; text-align: left; border-bottom: 1px solid #ddd;">Technologies Used</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Frontend</strong></td>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;">HTML5, CSS3, JavaScript, QRCode.js</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Backend</strong></td>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;">Node.js, Express.js</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Database</strong></td>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;">MongoDB + Mongoose</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Other Packages</strong></td>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;">bcryptjs, uuid, dotenv, axios, cors, body-parser</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px;"><strong>Storage</strong></td>
+              <td style="padding: 10px;">Chrome LocalStorage (for organization data)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE: IMAGE -->
+    <!-- <div style="flex: 1; min-width: 300px; margin-top: -40px;">
+      <img src="/frontend/stocks/dataflow.jpg" 
+           alt="Data Flow Diagram" 
+           style="width: 100%; height: auto; display: block; border-radius: 8px;">
+    </div> -->
+
+  </div>
+</section>
+
+
+
+<section id="sec10" style="padding: 2rem; margin-top: 50px; background-color: rgb(239, 239, 239);">
+  <div style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  ">
+
+    <!-- LEFT SIDE: TEXT -->
+    <div style="flex: 1; min-width: 300px;">
+
+      <h3 style="font-size: 26px; color: #444; margin-bottom: 10px; font-weight: 600; margin-top: -10px;">
+        Summary
+      </h3>
+
+      <!-- Mild Line -->
+      <hr style="border: none; height: 1px; background-color: #ccc; margin: 1rem 0; width: 390px;">
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px;">
+        The Smart Entry Validation System provides a secure, modern, and automated solution for managing daily entry validation across institutions and transportation systems.
+      </p>
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px;">
+        By integrating QR technology, admin oversight, and a combination of local and cloud storage, this system ensures:
+      </p>
+
+      <ul style="
+        list-style: none;
+        padding-left: 0;
+        color: #555;
+        font-size: 18px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+      ">
+        <li>• ✅ Accuracy</li>
+        <li>• ✅ Speed</li>
+        <li>• ✅ Security</li>
+        <li>• ✅ Digital Record-Keeping</li>
+      </ul>
+
+      <p style="color: #555; line-height: 1.6; font-size: 18px; margin-top: 15px;">
+        This system demonstrates how simple technologies can deliver real-world impact, particularly in transportation management and institutional operations.
+      </p>
+    </div>
+
+    <!-- RIGHT SIDE: SITE LINK -->
+    <div style="flex: 1; min-width: 200px; display: flex; align-items: center; justify-content: center;">
+      <a href="https://smartentrysystem.netlify.app/" target="_blank" style="
+        text-decoration: none;
+        background-color: #000000;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-size: 18px;
+        font-weight: 500;
+      ">
+        Visit Site
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- /////
+     <section id="sec9" style="background-color: rgb(255, 255, 255);">
+      <div style="padding: 100px;"></div>
+    </section>
+
+
+    <section id="sec10" style="background-color: rgb(239, 239, 239);">
+      <div style="padding: 100px;"></div>
+    </section>
+////// -->
+
+<footer style="
+  position: relative;
+  background-color: rgb(239, 239, 239);
+  padding-top: 40px;
+  margin-top: 70px;
+  color: #000000;
+  text-align: center;
+  border-top-left-radius: 40px;
+  border-top-right-radius: 40px;
+  padding-top: -10px;
+">
+
+  <!-- Up Arrow Circle -->
+<div id="goTop" style="
+  width: 90px;
+  height: 45px;
+  background: #fff;
+  color: #bdbdbd;
+  border-top-left-radius: 90px;
+  border-top-right-radius: 90px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  position: absolute;
+  top: -22px; 
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: 0.3s;
+">
+  ^
+</div>
+
+
+  <p style="padding-bottom: 30px;"></p>
+</footer>
+
+
+    <script>
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+const navOverlay = document.getElementById('navOverlay');
+
+// Open nav
+function openNav() {
+  mainNav.classList.add('open');
+  mainNav.setAttribute('aria-hidden', 'false');
+  navOverlay.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+// Close nav
+function closeNav() {
+  mainNav.classList.remove('open');
+  mainNav.setAttribute('aria-hidden', 'true');
+  navOverlay.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// Toggle button
+menuToggle.addEventListener('click', () => {
+  const navIsOpen = mainNav.classList.contains('open');
+  navIsOpen ? closeNav() : openNav();
+});
+
+// CLOSE when any nav link is clicked (INSTANT redirect)
+mainNav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    closeNav();          
+  });
+});
+
+// Close when clicking overlay
+navOverlay.addEventListener('click', closeNav);
+
+// ESC key closes nav
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeNav();
+});
+
+
+// ✅ FIX 1: Close when clicking inside nav but NOT on a link
+mainNav.addEventListener('click', (e) => {
+  if (!e.target.closest('a')) {
+    closeNav();
+  }
+});
+
+// ✅ FIX 2: Close when clicking outside the nav (failsafe)
+document.addEventListener('click', (e) => {
+  const isOpen = mainNav.classList.contains('open');
+
+  // If click is outside nav AND outside toggle button → close
+  if (isOpen && 
+      !e.target.closest('#mainNav') && 
+      !e.target.closest('#menuToggle')) {
+    closeNav();
+  }
+});
+
+
+
+// Close when clicking overlay
+navOverlay.addEventListener('click', closeNav);
+
+  document.getElementById("goTop").addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+
+    </script>
+</body>
+</html>

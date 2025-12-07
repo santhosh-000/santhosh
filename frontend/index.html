@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Santhosh — Full Stack Web Developer</title>
+  <meta name="description" content="Santhosh Kumar — Full Stack Web Developer. Fast, accessible, maintainable web apps. React, Node.js, cloud-ready." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ffffff;
+      --hero-bg:#fcfcfc;
+      --card:#f7f7f8;
+      --projects-bg:#fafafa;
+      --footer-bg:#f9f9f9;
+      --muted:#444444;
+      --accent:#000000;
+      --glass: rgba(0,0,0,0.03);
+      --glass-2: rgba(0,0,0,0.02);
+      --glass-border: rgba(0,0,0,0.06);
+      --chip-bg: rgba(0,0,0,0.03);
+      --shadow: 0 8px 30px rgba(0,0,0,0.06);
+      --max-width:1200px;
+      color-scheme: light;
+    }
+
+    /* Reset / base */
+    *{box-sizing:border-box;}
+    html,body{height:100%; margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; -webkit-tap-highlight-color: transparent;}
+    body{background:var(--bg); color:var(--muted); line-height:1.45; -webkit-font-smoothing:antialiased;}
+    a{color:inherit; text-decoration:none; outline-offset:3px;}
+    img{max-width:100%; display:block; height:auto;}
+    .wrap{max-width:var(--max-width); margin:28px auto; padding:22px;}
+
+/* Header */
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      position:fixed; top:0; left:0; right:0; z-index:160;
+      padding:12px 22px; background:linear-gradient(180deg, rgba(0,0,0,0.95), rgba(0,0,0,0.95));
+      color:#fff; box-shadow:0 6px 20px rgba(0,0,0,0.15);
+      backdrop-filter: blur(4px);
+    }
+
+    .brand{display:flex; align-items:center; gap:12px;}
+    .brand .icon{
+      width:44px; height:44px; border-radius:10px; overflow:hidden;
+      display:grid; place-items:center; background:linear-gradient(135deg,#ffffff,#eeeeee);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    .brand .icon img{width:100%; height:100%; object-fit:cover; display:block;}
+    .brand .brand-text{display:none; font-weight:600; letter-spacing:0.2px; color:var(--muted); margin-left:4px;}
+
+    nav.desktop-nav{display:flex; align-items:center; gap:14px;align-items: center}
+    nav.desktop-nav a{
+      color:#fff; padding:8px 10px; border-radius:8px; font-weight:600; position:relative;align-items: center
+    }
+    nav.desktop-nav a:focus{box-shadow:0 0 0 3px rgba(255,255,255,0.08);align-items: center}
+
+    .menu-btn{
+      display:none; width:44px; height:44px; border-radius:8px; background:transparent;
+      border:1px solid rgba(255,255,255,0.06); display:grid; place-items:center; cursor:pointer;align-items: center;
+    }
+    .menu-btn svg{display:block;}
+
+    /* Hero */
+    .hero{
+      margin-top:84px;
+      background: var(--hero-bg); border:1px solid var(--glass-border);
+      border-radius:16px; padding:34px 28px 22px;
+      display:flex; gap:28px; align-items:center; box-shadow: var(--shadow);
+      margin-bottom: 20px;
+  
+    }
+
+    .profile{min-width:160px; display:flex; align-items:center; justify-content:center; position:relative;}
+  .avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 40px;
+  color: #000;
+  overflow: hidden;
+
+  /* Smooth background */
+  background: linear-gradient(135deg, #ffffff, #f3f3f3);
+
+  /* Premium Neumorphic Shadow */
+  box-shadow:
+    8px 8px 20px rgba(0, 0, 0, 0.12),
+    -8px -8px 20px rgba(255, 255, 255, 0.8),
+    inset 4px 4px 10px rgba(0, 0, 0, 0.05),
+    inset -4px -4px 10px rgba(255, 255, 255, 0.7);
+
+  /* Clean border */
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+    .avatar img{width:100%; height:100%; object-fit:cover; display:block;}
+
+    .info{flex:1; min-width:0;}
+    .name{font-size:22px; font-weight:800; margin:0 0 6px 0; color:#000;}
+    .title{font-size:14px; font-weight:600; color:var(--accent); margin:0 0 12px 0;}
+    .about{color:var(--muted); margin:0 0 16px 0; font-size:14px; max-width:80ch;}
+
+   */
+
+    /* Projects */
+    section.projects{margin-top:22px; background: var(--projects-bg); padding:20px 20px; border-radius:12px;}
+    .projects-grid{display:grid; gap:18px; margin-top:12px; grid-template-columns: repeat(3, 1fr);}
+
+    .project-card{
+      background: var(--card); border-radius:12px; border:1px solid var(--glass-border); overflow:hidden;
+      box-shadow: 0 8px 30px rgba(6,12,24,0.04); transition: transform .22s ease, box-shadow .22s ease;
+      display:flex; flex-direction:column;
+    }
+    .project-card:hover{transform:translateY(-6px); box-shadow:0 18px 45px rgba(6,12,24,0.08);}
+    .project-media{width:100%; height:160px; display:block; background-size:cover; background-position:center; flex-shrink:0;}
+    .project-body{padding:12px 14px; display:flex; flex-direction:column; gap:8px;}
+    .project-head{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+    .project-title{font-weight:700; font-size:15px; color:#000;}
+    .project-toggle{background:transparent; border:none; color:var(--muted); display:flex; align-items:center; gap:8px; cursor:pointer; padding:8px; border-radius:8px;}
+    .arrow{display:inline-block; transition: transform .2s ease; transform-origin:center;}
+    .project-desc{margin-top:6px; color:var(--muted); font-size:13px; max-height:0; overflow:hidden; transition: max-height .28s ease, padding .28s ease;}
+    .project-desc.open{padding-top:8px; max-height:240px;}
+
+    footer{
+      margin-top:26px; padding:18px; border-radius:12px; text-align:center; color:var(--muted); font-size:13px;
+      border:1px solid var(--glass-border); background: var(--footer-bg);margin-left: -30px;margin-right: -30px;margin-bottom: -20px;
+    }
+
+    /* Mobile / responsive tweaks */
+    @media (max-width:1100px){
+      :root{ --max-width:960px; }
+      .projects-grid{grid-template-columns: repeat(2, 1fr);}
+    }
+
+    @media (max-width:780px){
+      header{padding:10px 16px;}
+      .brand .brand-text{display:inline-block; color:var(--muted);}
+      .menu-btn{display:grid;}
+      nav.desktop-nav{display:none;}
+      .hero{flex-direction:column; align-items:center; text-align:center; padding-top:42px;}
+      .profile{margin-top:-72px;}
+      .info{width:100%;}
+      .projects-grid{grid-template-columns: 1fr;}
+      .project-media{height:140px;}
+      .avatar{width:130px;height:130px;}
+    }
+
+    @media (max-width:420px){
+      :root{ --max-width:420px; }
+      .wrap{padding:14px;}
+      .hero{padding:22px;}
+      .avatar{width:110px;height:110px;}
+      .project-media{height:120px;}
+      .name{font-size:20px;}
+      .project-toggle{padding:6px;}
+    }
+
+    /* Mobile nav (top shutter) */
+    nav.mobile-drawer{
+      display:flex; position:fixed; left:0; top:0; right:0;
+      transform: translateY(-110%);
+      transition: transform .36s cubic-bezier(.22,.9,.32,1);
+      background: linear-gradient(180deg, rgba(0,0,0,0.98), rgba(0,0,0,0.99));
+      border-bottom:1px solid rgba(255,255,255,0.06); padding:12px 12px 18px;
+      box-shadow:0 12px 30px rgba(0,0,0,0.18); z-index:170;
+      flex-direction:column; gap:8px; align-items:stretch;
+      will-change: transform; align-items:center;
+      min-height:160px;
+    }
+    nav.mobile-drawer.open{ transform: translateY(0); }
+
+    nav.mobile-drawer a{display:block; color:#fff; padding:12px 14px; border-radius:10px; font-weight:700; width:100%; text-align:center;}
+    nav.mobile-drawer a:focus{box-shadow:0 0 0 4px rgba(255,255,255,0.06);}
+
+    .mobile-meta{display:flex; gap:10px; margin-top:8px; padding-top:8px; border-top:1px dashed rgba(255,255,255,0.06); justify-content:flex-start; width:100%; padding-left:4px;}
+    .mobile-meta a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+    .nav-overlay{display:none; position:fixed; inset:0; z-index:165; background: rgba(0,0,0,0.45); opacity:0; transition: opacity .24s ease;}
+    .nav-overlay.active{display:block; opacity:1;}
+
+    /* remove underline pseudo-element effect (explicit) */
+    nav a::after{ display:none !important; }
+
+    /* accessibility helpers */
+    .sr-only{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+    :focus{outline: none;}
+    button:focus, a:focus{outline: 3px solid rgba(0,0,0,0.08); outline-offset:3px;}
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce) {
+      *{transition:none !important; animation:5s !important;}
+    }
+
+        /* Scoped styles for #stacks */
+
+  #stacks {
+  padding: 60px 20px;
+  margin-left: -20px;
+  margin-right: -20px;
+  margin-top: 10pxpx;
+  padding-top: 10px;
+  text-align: center;
+  background: #f8f8f8;
+}
+
+.stack-title {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  padding: 5px;
+}
+
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 25px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.stack-box {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.stack-box img {
+  width: 55px;
+  height: 55px;
+  margin-bottom: 10px;
+}
+
+.stack-box p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Hover effect */
+.stack-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+/* Mobile: 2 in a row */
+@media (max-width: 600px) {
+  .stack-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+    
+
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <header>
+      <div class="brand" aria-hidden="true">
+        <div class="icon" title="Logo">
+          <!-- update path if you have a real logo file -->
+          <img src="/stocks/Untitled design (1).jpg" alt="Santhosh logo" onerror="this.style.display='none'">
+        </div>
+        <div class="brand-text">Santhosh</div>
+      </div>
+
+      <!-- Desktop nav -->
+      <nav class="desktop-nav" role="navigation" aria-label="Main navigation">
+       <a href="/about.html">About</a>
+        <a href="/tech.html">Tech</a>
+        <a href="/project.html">Projects</a>
+        <a href="/index.html#contact">Contact</a>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <button class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="mainNav" title="Toggle menu" aria-label="Toggle menu" style="margin-right: 12px;">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="18" height="2" rx="1" fill="white" opacity="0.95"/><rect y="5" width="13" height="2" rx="1" fill="white" opacity="0.95"/><rect y="10" width="18" height="2" rx="1" fill="white" opacity="0.95"/>
+        </svg>
+      </button>
+
+      <!-- Mobile drawer (same links duplicated for clarity & keyboard focus within drawer) -->
+      <nav id="mainNav" class="mobile-drawer" role="navigation" aria-label="Mobile navigation" aria-hidden="true">
+  <a href="/about.html">About</a>
+        <a href="/tech.html">Tech</a>
+        <a href="/project.html">Projects</a>
+        <a href="/index.html#contact">Contact</a>
+
+        <div class="mobile-meta" aria-hidden="false">
+          <a href="https://www.linkedin.com/in/santhosh-kumar-50a680312/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="18" height="18"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6 1.1 6 0 4.88 0 3.5 0 2.12 1.12 1 2.5 1c1.38 0 2.48 1.12 2.48 2.5zM.12 8.98h4.72V24H.12V8.98zM9.98 8.98h4.52v2.04h.06c.63-1.19 2.18-2.44 4.48-2.44 4.79 0 5.68 3.16 5.68 7.27V24h-4.72v-7.06c0-1.68-.03-3.85-2.34-3.85-2.34 0-2.7 1.83-2.7 3.73V24H9.98V8.98z" fill="currentColor"/></svg>
+          </a>
+          <a href="https://github.com/santhosh-000" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="18" height="18"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.96 3.22 9.16 7.69 10.64.56.1.77-.24.77-.54 0-.26-.01-.95-.01-1.86-3.13.68-3.79-1.5-3.79-1.5-.51-1.31-1.25-1.66-1.25-1.66-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.17 1.71 1.17 1.01 1.73 2.65 1.23 3.29.94.1-.73.39-1.23.71-1.51-2.5-.28-5.12-1.25-5.12-5.57 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.42.11-2.96 0 0 .95-.31 3.11 1.16a10.8 10.8 0 012.83-.38c.96.01 1.93.13 2.83.38 2.15-1.47 3.11-1.16 3.11-1.16.61 1.54.23 2.68.11 2.96.72.8 1.16 1.79 1.16 3.02 0 4.33-2.63 5.29-5.13 5.57.4.34.75 1.01.75 2.04 0 1.47-.01 2.66-.01 3.02 0 .3.21.65.78.54 4.47-1.48 7.69-5.68 7.69-10.64C23.25 5.48 18.27.5 12 .5z" fill="currentColor"/></svg>
+          </a>
+          <a href="/stocks/SANTHOSH KUMAR'S Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="/" aria-hidden="true" width="18" height="18">
+              <path d="M12 2v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7 9l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="3" y="2" width="18" height="20" rx="2" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- overlay to capture empty-space clicks on mobile (shutter open) -->
+    <div id="navOverlay" class="nav-overlay" tabindex="-1" aria-hidden="true"></div>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="profile" aria-hidden="true">
+          <div class="avatar" id="avatar" aria-hidden="true" title="">
+            <!-- If you prefer an image, update the src below -->
+            <img src="/stocks/Untitled design (3).jpg" alt="Santhosh" onerror="this.style.display='none'">
+            <span class="sr-only">Santhosh Kumar</span>
+            <!-- fallback initial if image missing -->
+            <div id="avatarFallback" aria-hidden="true" style="font-weight:800;font-size:40px;color:#000;">S</div>
+          </div>
+        </div>
+
+        <div class="info">
+          <h1 id="heroTitle" class="name">Santhosh Kumar</h1>
+          <div class="title">Full Stack Web Developer</div>
+          <p id="about" class="about">
+            I'm a full-stack web developer building fast, accessible, and maintainable web applications.
+            I enjoy turning complex problems into simple, beautiful interfaces and writing clean, performant code.
+            Currently focusing on React, Node.js, and cloud-deployable architectures.
+          </p>
+        </div>
+      </section>
+
+     <section id="stacks">
+  <h2 class="stack-title">TECH STACKS</h2>
+
+  <div class="stack-grid">
+    <div class="stack-box">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" />
+      <p>HTML</p>
+    </div>
+
+    <div class="stack-box">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" />
+      <p>CSS</p>
+    </div>
+
+    <div class="stack-box">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" />
+      <p>JavaScript</p>
+    </div>
+
+        <div class="stack-box">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="NodeJS" />
+      <p>Node.js</p>
+    </div>
+
+   <div class="stack-box">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express.js" />
+  <p>Express.js</p>
+</div>
+
+    <div class="stack-box">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" />
+      <p>MongoDB</p>
+    </div>
+
+  </div>
+</section>
+
+
+      
+
+<!-- Projects -->
+<section class="projects" id="projects" aria-labelledby="projectsTitle">
+        <h2 id="projectsTitle" style="margin:18px 0 8px 0; font-size:18px;text-align: center;padding: 10px;">MY PROJECTS</h2>
+
+        <div class="projects-grid" role="list">
+          <!-- Project 1 -->
+          <article class="project-card" role="listitem" aria-labelledby="p1Title">
+        <div class="project-media" 
+     style="background-image: url('/stocks/p1.jpg');" 
+     aria-hidden="true">
+</div>
+
+
+            <div class="project-body">
+              <div class="project-head">
+                <a href="/project1.html" style="flex:1;">
+                  <div class="project-title" id="p1Title">  Smart Entry Validation system</div>
+                </a>
+                <button class="project-toggle" aria-expanded="false" aria-controls="p1Desc" data-target="p1Desc">
+                  <span>Details</span>
+                  <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div id="p1Desc" class="project-desc" aria-hidden="true">
+                The Smart Entry Validation System is a QR Code–based web application designed to automate and streamline the process of validating students or employees during bus or institutional entry.
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card" role="listitem" aria-labelledby="p2Title">
+                <div class="project-media" 
+     style="background-image: url('/stocks/p3.jpg');" 
+     aria-hidden="true">
+</div>
+
+
+            <div class="project-body">
+              <div class="project-head">
+                <a href="/project2.html" style="flex:1;">
+                  <div class="project-title" id="p2Title"> GK Pet Shop </div>
+                </a>
+                <button class="project-toggle" aria-expanded="false" aria-controls="p2Desc" data-target="p2Desc">
+                  <span>Details</span>
+                  <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div id="p2Desc" class="project-desc" aria-hidden="true">
+              GK Pet Shop is a web application. In this application Users can explore pets,
+        view accessories, and submit feedback — while admins manage feedback efficiently
+        through the admin panel. The app is responsive, lightweight, and optimized 
+        for smooth performance.
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card" role="listitem" aria-labelledby="p3Title">
+                 <div class="project-media" 
+     style="background-image: url('/stocks/p2.jpg');" 
+     aria-hidden="true">
+</div>
+
+
+            <div class="project-body">
+              <div class="project-head">
+                <a href="/project3.html" style="flex:1;">
+                  <div class="project-title" id="p3Title">Schedule System</div>
+                </a>
+                <button class="project-toggle" aria-expanded="false" aria-controls="p3Desc" data-target="p3Desc">
+                  <span>Details</span>
+                  <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div id="p3Desc" class="project-desc" aria-hidden="true">
+                 Schedule System is a centralized task scheduling and client-assignment platform 
+        built to help Admins manage users, clients, and daily tasks efficiently.
+        This system provides a clean UI for Admins and Users to view, assign, and track 
+        client work schedules with real-time updates.
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+
+
+<section id="contact" style="padding:60px 20px; background:#f9f9f9; color:white;margin-top: 10px;">
+  <div style="max-width:900px; margin:0 auto;margin-top: -60px;">
+    <h2 style="text-align:center; margin-bottom:20px; font-size:32px;color:rgb(85, 83, 83);">GET IN TOUCH</h2>
+    <p style="text-align:center; margin-bottom:40px; color:#575757;margin-bottom: 20px;">
+    Have a project or want to hire me? Kindly fill this FORM 
+    </p>
+
+    <form style="display:flex; flex-direction:column; gap:20px;">
+      <div style="display:flex; gap:20px; flex-wrap:wrap;">
+        <input type="text" placeholder="Your Name" required 
+               style="flex:1; min-width:250px; padding:15px; border:none; border-radius:8px; background:#1a1a1a; color:white;">
+        <input type="email" placeholder="Your Email" required 
+               style="flex:1; min-width:250px; padding:15px; border:none; border-radius:8px; background:#1a1a1a; color:white;">
+      </div>
+
+      <input type="text" placeholder="Subject" required
+             style="padding:15px; border:none; border-radius:8px; background:#1a1a1a; color:white;">
+
+      <textarea placeholder="Your Message" required rows="5"
+                style="padding:15px; border:none; border-radius:8px; background:#1a1a1a; color:white;"></textarea>
+
+      <button type="submit"
+              style="padding:15px; border:none; border-radius:8px; background:#4f46e5; color:white; font-size:18px; cursor:pointer; transition:0.3s;">
+        Send Message
+      </button>
+    </form>
+  </div>
+</section>
+
+
+
+  <!-- Resume Modal -->
+<div id="resumeModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:200; justify-content:center; align-items:center;">
+  <div style="background:#fff; width:90%; max-width:900px; height:90%; border-radius:12px; position:relative; display:flex; flex-direction:column;">
+    <button id="closeResume" style="position:absolute; top:12px; right:12px; background:var(--accent); color:#7b7b7b; border:none; border-radius:6px; padding:6px 12px; cursor:pointer;margin-right: 120px;margin-top: 3px;">Close</button>
+    <iframe src="/stocks/SANTHOSH KUMAR'S Resume.pdf" style="flex:1; width:100%; border:none; border-radius:0 0 12px 12px;"></iframe>
+  </div>
+</div>
+
+ <section id="contact" style="background:#f9f9f9; align-items:center;margin-top: 10px;padding: 20px;margin-bottom: -10px;">
+  <div style="font-weight:600;font-size: large;text-align: center;">More Info</div>
+  <div style="margin-top:8px;text-align: center">
+    Email: <a href="mailto:santhoshkumarat2004@example.com" style="color:var(--accent);">santhoshkumarat2004@example.com</a> 
+  </div>
+  <div style="margin-top:12px;text-align: center">
+    <button id="viewResumeBtn" style="padding:10px 16px; border-radius:8px; background:var(--accent); color:#fff; font-weight:600; border:none; cursor:pointer; transition:0.3s;">
+      View Resume
+    </button>
+  </div>
+</section>
+
+<footer style="
+  position: relative;
+  background-color: rgb(239, 239, 239);
+  padding-top: 40px;
+  margin-top: 70px;
+  color: #000000;
+  text-align: center;
+  border-top-left-radius: 40px;
+  border-top-right-radius: 40px;
+  padding-top: -10px;
+  margin-bottom: -70px;
+">
+
+  <!-- Up Arrow Circle -->
+<div id="goTop" style="
+  width: 90px;
+  height: 45px;
+  background: #fff;
+  color: #bdbdbd;
+  border-top-left-radius: 90px;
+  border-top-right-radius: 90px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  position: absolute;
+  top: -22px; 
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: 0.3s;
+">
+  ^
+</div>
+
+
+  <p style="padding-bottom: 30px;"></p>
+</footer>
+
+
+<script>
+//////
+
+// Elements
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+const navOverlay = document.getElementById('navOverlay');
+
+// Open nav
+function openNav() {
+  mainNav.classList.add('open');
+  mainNav.setAttribute('aria-hidden', 'false');
+  navOverlay.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+// Close nav
+function closeNav() {
+  mainNav.classList.remove('open');
+  mainNav.setAttribute('aria-hidden', 'true');
+  navOverlay.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// Toggle button
+menuToggle.addEventListener('click', () => {
+  const navIsOpen = mainNav.classList.contains('open');
+  navIsOpen ? closeNav() : openNav();
+});
+
+// CLOSE when any nav link is clicked (INSTANT redirect)
+mainNav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    closeNav(); // close drawer
+  });
+});
+
+// Close when clicking overlay
+navOverlay.addEventListener('click', closeNav);
+
+// ESC key closes nav
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeNav();
+});
+
+
+// ✅ FIX 1: Close when clicking inside mainNav BUT NOT on a link
+mainNav.addEventListener('click', (e) => {
+  if (!e.target.closest('a')) {
+    closeNav();
+  }
+});
+
+
+// ✅ FIX 2: Close when clicking ANYWHERE OUTSIDE nav (failsafe)
+document.addEventListener('click', (e) => {
+  const navIsOpen = mainNav.classList.contains('open');
+
+  if (
+    navIsOpen &&
+    !e.target.closest('#mainNav') &&
+    !e.target.closest('#menuToggle')
+  ) {
+    closeNav();
+  }
+});
+
+
+    /*  
+     ----------------------------------------------------
+     FIX ADDED: Close mobile navigation when clicking link
+     ----------------------------------------------------
+    */
+    document.querySelectorAll('#mainNav a').forEach(link => {
+      link.addEventListener('click', () => {
+        closeNav();
+      });
+    });
+
+    // Project toggles
+    document.querySelectorAll('.project-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tid = btn.getAttribute('data-target');
+        const desc = document.getElementById(tid);
+        if (!desc) return;
+        const isOpen = desc.classList.contains('open');
+
+        document.querySelectorAll('.project-desc.open').forEach(d => {
+          if (d !== desc) {
+            d.classList.remove('open');
+            d.setAttribute('aria-hidden','true');
+            const otherBtn = document.querySelector('[data-target="'+d.id+'"]');
+            if (otherBtn) {
+              otherBtn.setAttribute('aria-expanded','false');
+              const arrow = otherBtn.querySelector('.arrow');
+              if (arrow) arrow.style.transform = 'rotate(0deg)';
+            }
+          }
+        });
+
+        if (!isOpen) {
+          desc.classList.add('open');
+          desc.setAttribute('aria-hidden','false');
+          btn.setAttribute('aria-expanded','true');
+          const arrow = btn.querySelector('.arrow');
+          if (arrow) arrow.style.transform = 'rotate(180deg)';
+        } else {
+          desc.classList.remove('open');
+          desc.setAttribute('aria-hidden','true');
+          btn.setAttribute('aria-expanded','false');
+          const arrow = btn.querySelector('.arrow');
+          if (arrow) arrow.style.transform = 'rotate(0deg)';
+        }
+      });
+    });
+
+    // Avatar fallback
+    (function avatarFallback(){
+      const avatarImg = document.querySelector('.avatar img');
+      const fallback = document.getElementById('avatarFallback');
+      if (!avatarImg) return;
+      avatarImg.addEventListener('error', () => {
+        avatarImg.style.display = 'none';
+        if (fallback) fallback.style.display = 'block';
+      });
+      avatarImg.addEventListener('load', () => {
+        if (fallback) fallback.style.display = 'none';
+      });
+      if (avatarImg.complete && avatarImg.naturalWidth === 0) {
+        avatarImg.style.display = 'none';
+        if (fallback) fallback.style.display = 'block';
+      }
+    })();
+
+    // Resume modal
+    const resumeBtn = document.getElementById('viewResumeBtn');
+    const resumeModal = document.getElementById('resumeModal');
+    const closeResume = document.getElementById('closeResume');
+
+    resumeBtn.addEventListener('click', () => {
+      resumeModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    });
+
+    closeResume.addEventListener('click', () => {
+      resumeModal.style.display = 'none';
+      document.body.style.overflow = '';
+    });
+
+    // WhatsApp
+    document.querySelector("#contact form").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = encodeURIComponent(document.querySelector('input[placeholder="Your Name"]').value.trim());
+      const email = encodeURIComponent(document.querySelector('input[placeholder="Your Email"]').value.trim());
+      const subject = encodeURIComponent(document.querySelector('input[placeholder="Subject"]').value.trim());
+      const message = encodeURIComponent(document.querySelector('textarea[placeholder="Your Message"]').value.trim());
+
+      if (!name || !email || !subject || !message) {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      const whatsappMessage =
+        `Inquiry From Portfolio Website :%0A%0A` +
+        `➤ Name: ${name}%0A` +
+        `➤ Email: ${email}%0A` +
+        `➤ Subject: ${subject}%0A` +
+        `➤ Message: ${message}`;
+
+      window.open(`https://wa.me/919080275121?text=${whatsappMessage}`, "_blank");
+    });
+
+    // click outside iframe to close
+    resumeModal.addEventListener('click', (e) => {
+      if (e.target === resumeModal) {
+        resumeModal.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+    });
+
+    navOverlay.addEventListener('click', closeNav);
+
+    document.getElementById("goTop").addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+</script>
+
+</body>
+</html>
